@@ -95,22 +95,31 @@ export const HomePage = ({
       {/* 2. ABOUT D'PARKZ (EDITORIAL MAGAZINE COMPOSITION) */}
       <AboutSection />
 
+      {/* OVERSIZED MOVING TEXT MARQUEE */}
+      <TextMarquee text="D'PARKZ • TIRUNELVELI FINEST GARDEN DINING • SEERAGA SAMBA DUM BIRYANI • FAIRY LIGHT CANOPY •" />
+
       {/* 3. SIGNATURE DISHES SPOTLIGHT */}
       <SignatureDishesSection setActiveTab={setActiveTab} />
 
-      {/* 4. DINING EXPERIENCE & AMBIENCE (CINEMATIC SPLIT SCREEN) */}
+      {/* 4. CULINARY HORIZONTAL SCROLL ADVERTISING EXHIBITION */}
+      <CulinaryHorizontalShowcase />
+
+      {/* 5. DINING EXPERIENCE & AMBIENCE (CINEMATIC SPLIT SCREEN) */}
       <DiningExperienceSection />
 
-      {/* 5. CHEF'S DUM BIRYANI STORY */}
+      {/* OVERSIZED MOVING TEXT MARQUEE */}
+      <TextMarquee text="WOOD-FIRED DUM CRAFT • PURE FARM GHEE • CHEETINAD MASALA • CANDLELIT NIGHTS •" speed={30} />
+
+      {/* 6. CHEF'S DUM BIRYANI STORY */}
       <ChefStorySection />
 
-      {/* 6. PINTEREST MASONRY GALLERY */}
+      {/* 7. PINTEREST MASONRY GALLERY */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-[#C9A86A]/20 pb-6">
           <div className="space-y-2">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.2em]">
               <Sparkles className="w-3.5 h-3.5" />
-              Visual Showcase
+              Chapter V • Visual Exhibition
             </div>
             <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text">
               The D'PARKZ Atmosphere
