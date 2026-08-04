@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Navigation, Copy, Clock, Car, Compass, Lightbulb, ShieldCheck, ExternalLink } from 'lucide-react';
+import { MapPin, Navigation, Copy, Clock, Car, Compass, Lightbulb, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
 import { restaurantData } from '../../data/restaurantData';
 import { useToast } from '../../context/ToastContext';
 import { StaggerText } from '../common/StaggerText';
@@ -69,53 +69,101 @@ export const LocationSection = () => {
           </div>
         </div>
 
-        {/* Right Column: Luxury Arrival Cards (5 cols) */}
+        {/* Right Column: Motion Masterclass Arrival Cards (5 cols) */}
         <div className="lg:col-span-5 space-y-6">
+
           {/* Card 1: Restaurant Address */}
-          <div className="glass-card rounded-3xl p-6 border border-[#C9A86A]/25 space-y-3 shadow-xl">
-            <div className="flex items-center gap-2 text-[#C9A86A] font-bold text-xs uppercase tracking-widest">
-              <MapPin className="w-4 h-4 text-[#C9A86A]" />
-              Restaurant Address
+          <motion.div
+            whileHover={{ y: -5, scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+            className="glass-card rounded-3xl p-6 border border-[#C9A86A]/30 space-y-4 shadow-2xl relative overflow-hidden group"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#102A22] border border-[#C9A86A]/40 flex items-center justify-center text-[#C9A86A] shadow-md group-hover:scale-110 transition-transform">
+                  <MapPin className="w-5 h-5 text-[#C9A86A]" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A86A]">
+                  Restaurant Address
+                </span>
+              </div>
+
+              <button
+                onClick={handleCopyAddress}
+                className="text-[10px] uppercase tracking-wider text-[#C9A86A] hover:text-white px-3 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/30 flex items-center gap-1 transition-colors"
+              >
+                <Copy className="w-3 h-3" /> Copy
+              </button>
             </div>
-            <p className="text-xs sm:text-sm text-[#F8F4EC]/90 leading-relaxed font-light">
+
+            <p className="text-xs sm:text-sm text-[#F8F4EC]/90 font-light leading-relaxed pl-1">
               {restaurantData.address.fullAddress}
             </p>
-          </div>
+
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#C9A86A]/60 via-[#C9A86A]/20 to-transparent group-hover:from-[#C9A86A] transition-all" />
+          </motion.div>
 
           {/* Card 2: Parking & Valet Information */}
-          <div className="glass-card rounded-3xl p-6 border border-[#C9A86A]/25 space-y-4 shadow-xl">
+          <motion.div
+            whileHover={{ y: -5, scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+            className="glass-card rounded-3xl p-6 border border-[#C9A86A]/30 space-y-4 shadow-2xl relative overflow-hidden group"
+          >
             <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2 text-[#C9A86A] font-bold text-xs uppercase tracking-widest">
-                <Car className="w-4 h-4 text-[#C9A86A]" />
-                Parking & Valet Information
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#102A22] border border-[#C9A86A]/40 flex items-center justify-center text-[#C9A86A] shadow-md group-hover:scale-110 transition-transform">
+                  <Car className="w-5 h-5 text-[#C9A86A]" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A86A]">
+                  Parking & Valet
+                </span>
               </div>
-              <span className="px-3 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/30 text-[10px] text-[#C9A86A] font-bold">
+
+              <span className="px-3 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[10px] text-[#C9A86A] font-bold tracking-widest uppercase shadow-sm">
                 Free Valet
               </span>
             </div>
-            <ul className="space-y-2 text-xs text-[#F8F4EC]/85 font-light">
-              <li className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
-                <span><strong>Capacity:</strong> {restaurantData.parking.capacity}</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
-                <span><strong>Valet Service:</strong> {restaurantData.parking.valet}</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <ShieldCheck className="w-4 h-4 text-[#C9A86A] shrink-0" />
-                <span><strong>Dining Guests Fee:</strong> {restaurantData.parking.fee}</span>
-              </li>
-            </ul>
-          </div>
 
-          {/* Card 3: Opening Hours */}
-          <div className="glass-card rounded-3xl p-6 border border-[#C9A86A]/25 space-y-4 shadow-xl">
-            <div className="flex items-center gap-2 text-[#C9A86A] font-bold text-xs uppercase tracking-widest">
-              <Clock className="w-4 h-4 text-[#C9A86A]" />
-              Operating & Kitchen Hours
+            <div className="space-y-2.5 text-xs text-[#F8F4EC]/85 font-light pt-1">
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#C9A86A] shrink-0" />
+                <span><strong className="text-white font-medium">Ground Capacity:</strong> {restaurantData.parking.capacity}</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#C9A86A] shrink-0" />
+                <span><strong className="text-white font-medium">Valet Service:</strong> {restaurantData.parking.valet}</span>
+              </div>
+              <div className="flex items-center gap-2.5">
+                <CheckCircle2 className="w-4 h-4 text-[#C9A86A] shrink-0" />
+                <span><strong className="text-white font-medium">Dining Guests Fee:</strong> {restaurantData.parking.fee}</span>
+              </div>
             </div>
-            <div className="space-y-2 text-xs text-[#F8F4EC]/85 font-light">
+
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#C9A86A]/60 via-[#C9A86A]/20 to-transparent group-hover:from-[#C9A86A] transition-all" />
+          </motion.div>
+
+          {/* Card 3: Operating & Kitchen Hours */}
+          <motion.div
+            whileHover={{ y: -5, scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+            className="glass-card rounded-3xl p-6 border border-[#C9A86A]/30 space-y-4 shadow-2xl relative overflow-hidden group"
+          >
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-2xl bg-[#102A22] border border-[#C9A86A]/40 flex items-center justify-center text-[#C9A86A] shadow-md group-hover:scale-110 transition-transform">
+                  <Clock className="w-5 h-5 text-[#C9A86A]" />
+                </div>
+                <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A86A]">
+                  Operating Hours
+                </span>
+              </div>
+
+              <span className="px-3 py-1 rounded-full bg-emerald-950/90 border border-emerald-500/40 text-[10px] text-emerald-300 font-bold tracking-widest uppercase">
+                Open Daily
+              </span>
+            </div>
+
+            <div className="space-y-2.5 text-xs text-[#F8F4EC]/85 font-light pt-1">
               {restaurantData.workingHours.map((wh, idx) => (
                 <div key={idx} className="flex justify-between border-b border-white/5 pb-2">
                   <span>{wh.days}:</span>
@@ -123,23 +171,40 @@ export const LocationSection = () => {
                 </div>
               ))}
             </div>
-          </div>
+
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#C9A86A]/60 via-[#C9A86A]/20 to-transparent group-hover:from-[#C9A86A] transition-all" />
+          </motion.div>
 
           {/* Card 4: Nearby Key Landmarks */}
-          <div className="glass-card rounded-3xl p-6 border border-[#C9A86A]/25 space-y-3 shadow-xl">
-            <div className="flex items-center gap-2 text-[#C9A86A] font-bold text-xs uppercase tracking-widest">
-              <Compass className="w-4 h-4 text-[#C9A86A]" />
-              Nearby Key Landmarks
+          <motion.div
+            whileHover={{ y: -5, scale: 1.01 }}
+            transition={{ duration: 0.3 }}
+            className="glass-card rounded-3xl p-6 border border-[#C9A86A]/30 space-y-4 shadow-2xl relative overflow-hidden group"
+          >
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-2xl bg-[#102A22] border border-[#C9A86A]/40 flex items-center justify-center text-[#C9A86A] shadow-md group-hover:scale-110 transition-transform">
+                <Compass className="w-5 h-5 text-[#C9A86A]" />
+              </div>
+              <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#C9A86A]">
+                Nearby Key Landmarks
+              </span>
             </div>
-            <ul className="space-y-1.5 text-xs text-[#F8F4EC]/85 font-light">
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
               {restaurantData.nearbyLandmarks.map((lm, idx) => (
-                <li key={idx} className="flex items-center gap-2">
+                <div
+                  key={idx}
+                  className="px-3 py-2 rounded-xl bg-[#071310]/70 border border-white/10 text-xs text-[#F8F4EC]/85 flex items-center gap-2"
+                >
                   <span className="w-1.5 h-1.5 rounded-full bg-[#C9A86A] shrink-0" />
-                  <span>{lm}</span>
-                </li>
+                  <span className="truncate">{lm}</span>
+                </div>
               ))}
-            </ul>
-          </div>
+            </div>
+
+            <div className="h-[2px] w-full bg-gradient-to-r from-[#C9A86A]/60 via-[#C9A86A]/20 to-transparent group-hover:from-[#C9A86A] transition-all" />
+          </motion.div>
+
         </div>
 
       </div>
