@@ -30,14 +30,14 @@ export const StaggerText = ({ text, className = "", delay = 0 }) => {
 
   return (
     <motion.span
-      className={`inline-flex flex-wrap gap-x-[0.28em] overflow-hidden ${className}`}
+      className={`inline-flex flex-wrap items-center justify-center gap-x-[0.28em] gap-y-1 ${className}`}
       variants={container}
       initial="hidden"
       whileInView="visible"
       viewport={{ once: true, margin: '-50px' }}
     >
       {words.map((word, index) => (
-        <motion.span variants={child} key={index} className="inline-block">
+        <motion.span variants={child} key={index} className="inline-block whitespace-nowrap">
           {word}
         </motion.span>
       ))}
