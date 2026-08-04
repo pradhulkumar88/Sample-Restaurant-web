@@ -3,6 +3,8 @@ import { ToastProvider } from './context/ToastContext';
 import { Navbar } from './components/layout/Navbar';
 import { Footer } from './components/layout/Footer';
 import { FloatingActions } from './components/layout/FloatingActions';
+import { CustomCursor } from './components/common/CustomCursor';
+import { GoldParticles } from './components/common/GoldParticles';
 
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
@@ -75,7 +77,13 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#080d0b] text-[#e2e8f0] flex flex-col justify-between selection:bg-amber-500 selection:text-black">
+    <div className="min-h-screen bg-[#071310] text-[#F8F4EC] flex flex-col justify-between selection:bg-[#C9A86A] selection:text-black relative overflow-x-hidden">
+      {/* Interactive Luxury Gold Cursor Ring */}
+      <CustomCursor />
+
+      {/* Floating Fairy Lights & Gold Dust Particles */}
+      <GoldParticles />
+
       {/* Top Navbar */}
       <Navbar
         activeTab={activeTab}
