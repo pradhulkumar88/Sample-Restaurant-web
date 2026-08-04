@@ -19,7 +19,7 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
   };
 
   return (
-    <div className="space-y-32 py-24 max-w-7xl mx-auto px-4 sm:px-8">
+    <div className="space-y-12 sm:space-y-16 py-8 max-w-7xl mx-auto px-4 sm:px-8">
       {/* 1. SCENE V • VERIFIED GUEST VOICES SHOWCASE */}
       <section className="space-y-12">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 border-b border-[#C9A86A]/20 pb-6">

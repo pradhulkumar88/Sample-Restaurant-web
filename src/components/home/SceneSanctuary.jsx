@@ -34,7 +34,7 @@ export const SceneSanctuary = () => {
   const currentAct = storyActs[activeAct];
 
   return (
-    <section className="relative py-32 overflow-hidden px-4 sm:px-8 max-w-7xl mx-auto">
+    <section className="relative py-10 sm:py-14 overflow-hidden px-4 sm:px-8 max-w-7xl mx-auto">
       {/* Background Oversized Decorative Watermark Typography */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[15vw] font-serif text-[#C9A86A]/[0.03] uppercase tracking-widest font-normal whitespace-nowrap pointer-events-none select-none">
         D'PARKZ SANCTUARY

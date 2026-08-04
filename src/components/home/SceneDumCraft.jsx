@@ -48,7 +48,7 @@ export const SceneDumCraft = () => {
   const currentPillar = pillars[activePillar];
 
   return (
-    <section className="py-32 overflow-hidden px-4 sm:px-8 max-w-7xl mx-auto space-y-16">
+    <section className="py-10 sm:py-14 overflow-hidden px-4 sm:px-8 max-w-7xl mx-auto space-y-12">
       {/* Chapter Title */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-[11px] font-medium uppercase tracking-[0.25em]">

@@ -12,7 +12,7 @@ export const FaqSection = () => {
   };
 
   return (
-    <div className="max-w-5xl mx-auto space-y-12 py-16">
+    <div className="max-w-5xl mx-auto space-y-8 py-6">
       {/* Chapter Intro Header */}
       <div className="text-center space-y-4 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em]">

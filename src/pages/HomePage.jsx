@@ -19,7 +19,7 @@ export const HomePage = ({
 }) => {
   return (
     <SmoothScroll>
-      <div className="space-y-24 pb-20">
+      <div className="space-y-12 sm:space-y-16 pb-16">
         {/* 1. HERO SECTION (UNTOUCHED - KEPT EXACTLY AS IT IS) */}
         <section className="relative min-h-[94vh] flex items-center justify-center pt-32 pb-20 overflow-hidden px-4">
           <div className="absolute inset-0 z-0 overflow-hidden">

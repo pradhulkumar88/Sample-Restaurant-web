@@ -53,7 +53,7 @@ export const CulinaryHorizontalShowcase = () => {
   ];
 
   return (
-    <section className="py-28 space-y-10 overflow-hidden">
+    <section className="py-10 sm:py-14 space-y-8 overflow-hidden">
       {/* Chapter Intro Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
         <div className="space-y-3">
