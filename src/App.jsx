@@ -5,6 +5,7 @@ import { Footer } from './components/layout/Footer';
 import { FloatingActions } from './components/layout/FloatingActions';
 import { CustomCursor } from './components/common/CustomCursor';
 import { GoldParticles } from './components/common/GoldParticles';
+import { AnimatedBackground } from './components/common/AnimatedBackground';
 
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
@@ -83,6 +84,9 @@ function AppContent() {
 
       {/* Floating Fairy Lights & Gold Dust Particles */}
       <GoldParticles />
+
+      {/* Dynamic Animated Ambient Background Orbs */}
+      <AnimatedBackground />
 
       {/* Top Navbar */}
       <Navbar
