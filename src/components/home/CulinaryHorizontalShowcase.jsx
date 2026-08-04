@@ -37,7 +37,8 @@ export const CulinaryHorizontalShowcase = () => {
             key={dish.id}
             whileHover={{ y: -8 }}
             transition={{ duration: 0.4 }}
-            className="snap-center shrink-0 w-[320px] sm:w-[460px] lg:w-[540px] glass-panel rounded-3xl overflow-hidden border border-[#C9A86A]/30 shadow-2xl relative flex flex-col justify-between"
+            data-cursor-text="TASTE"
+            className="snap-center shrink-0 w-[320px] sm:w-[460px] lg:w-[540px] glass-panel rounded-3xl overflow-hidden border border-[#C9A86A]/30 shadow-2xl relative flex flex-col justify-between cursor-pointer"
           >
             {/* Top Massive Image Spread */}
             <div className="relative h-80 sm:h-96 w-full overflow-hidden">
