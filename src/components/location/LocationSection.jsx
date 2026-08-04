@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Navigation, Copy, Clock, Car, Compass, Lightbulb, ShieldCheck, Sparkles, CheckCircle2 } from 'lucide-react';
+import { MapPin, Navigation, Copy, Clock, Car, Compass, Lightbulb, ShieldCheck, Sparkles, CheckCircle2, Calendar, Wind } from 'lucide-react';
 import { restaurantData } from '../../data/restaurantData';
 import { useToast } from '../../context/ToastContext';
 import { StaggerText } from '../common/StaggerText';
@@ -12,6 +12,8 @@ export const LocationSection = () => {
     navigator.clipboard.writeText(restaurantData.address.fullAddress);
     showToast('Restaurant address copied to clipboard!', 'success');
   };
+
+  const tipIcons = [Sparkles, Calendar, Wind];
 
   return (
     <div className="space-y-12 py-12">
@@ -209,19 +211,56 @@ export const LocationSection = () => {
 
       </div>
 
-      {/* Visitor Travel Tips Banner */}
-      <div className="glass-card rounded-3xl p-8 border border-[#C9A86A]/30 bg-gradient-to-r from-[#071310] via-[#102A22]/60 to-[#071310] space-y-4 shadow-2xl">
-        <div className="flex items-center gap-2 text-[#C9A86A] font-bold text-xs uppercase tracking-widest">
-          <Lightbulb className="w-4 h-4 text-[#C9A86A]" />
-          Visitor Travel Tips & Guidance
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs text-[#F8F4EC]/85 font-light">
-          {restaurantData.travelTips.map((tip, idx) => (
-            <div key={idx} className="bg-[#071310]/80 p-4 rounded-2xl border border-white/10 space-y-2">
-              <span className="text-[10px] text-[#C9A86A] font-bold uppercase tracking-wider block">Tip #{idx + 1}</span>
-              <p className="leading-relaxed">{tip}</p>
+      {/* Redesigned Motion Masterclass Visitor Travel Tips Banner */}
+      <div className="glass-card rounded-3xl p-8 sm:p-10 border border-[#C9A86A]/40 bg-gradient-to-r from-[#071310] via-[#102A22]/70 to-[#071310] space-y-6 shadow-2xl relative overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#C9A86A]/20 pb-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-2xl bg-[#102A22] border border-[#C9A86A]/40 flex items-center justify-center text-[#C9A86A] shadow-md">
+              <Lightbulb className="w-5 h-5 text-[#C9A86A]" />
             </div>
-          ))}
+            <div>
+              <span className="text-xs font-bold uppercase tracking-[0.25em] gold-gradient-text block">
+                Visitor Travel Guidance
+              </span>
+              <h4 className="font-serif text-2xl font-normal text-[#F8F4EC]">
+                Essential Tips for Your Visit
+              </h4>
+            </div>
+          </div>
+
+          <span className="px-3.5 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/30 text-[10px] text-[#C9A86A] font-bold uppercase tracking-widest hidden sm:inline-block">
+            Guest Advisory
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {restaurantData.travelTips.map((tip, idx) => {
+            const IconComponent = tipIcons[idx % tipIcons.length];
+
+            return (
+              <motion.div
+                key={idx}
+                whileHover={{ y: -6, scale: 1.02 }}
+                transition={{ duration: 0.3 }}
+                className="bg-[#071310]/90 p-6 rounded-2xl border border-[#C9A86A]/30 hover:border-[#C9A86A] transition-colors shadow-xl group space-y-3 relative overflow-hidden flex flex-col justify-between"
+              >
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="px-3 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[10px] text-[#C9A86A] font-bold uppercase tracking-widest">
+                      Tip 0{idx + 1}
+                    </span>
+                    <IconComponent className="w-4 h-4 text-[#C9A86A] group-hover:scale-110 transition-transform" />
+                  </div>
+
+                  <p className="text-xs sm:text-sm text-[#F8F4EC]/90 font-light leading-relaxed">
+                    {tip}
+                  </p>
+                </div>
+
+                <div className="h-[2px] w-full bg-gradient-to-r from-[#C9A86A]/60 via-[#C9A86A]/20 to-transparent group-hover:from-[#C9A86A] transition-all pt-2" />
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </div>
