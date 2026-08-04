@@ -8,6 +8,8 @@ import { TestimonialsSection } from '../components/home/TestimonialsSection';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
 import { ReservationForm } from '../components/reservation/ReservationForm';
 import { LocationSection } from '../components/location/LocationSection';
+import { TextMarquee } from '../components/common/TextMarquee';
+import { CulinaryHorizontalShowcase } from '../components/home/CulinaryHorizontalShowcase';
 import { FaqSection } from '../components/home/FaqSection';
 
 export const HomePage = ({
