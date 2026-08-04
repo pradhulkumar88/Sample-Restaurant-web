@@ -1,9 +1,10 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
-import { Star, Quote, ChevronLeft, ChevronRight, CheckCircle, MapPin, Phone, Mail, Navigation } from 'lucide-react';
-import { reviewsList } from '../../data/reviewsData';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Star, Quote, ChevronLeft, ChevronRight, CheckCircle, Calendar, ShieldCheck, Sparkles } from 'lucide-react';
+import { reviewsList, reviewsStats } from '../../data/reviewsData';
 import { ReservationForm } from '../reservation/ReservationForm';
 import { LocationSection } from '../location/LocationSection';
+import { StaggerText } from '../common/StaggerText';
 
 export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
@@ -19,30 +20,33 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
 
   return (
     <div className="space-y-32 py-24 max-w-7xl mx-auto px-4 sm:px-8">
-      {/* 1. GUEST VOICES SHOWCASE */}
-      <section className="space-y-10">
-        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-[#C9A86A]/20 pb-6">
-          <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.2em]">
+      {/* 1. SCENE V • VERIFIED GUEST VOICES SHOWCASE */}
+      <section className="space-y-12">
+        <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 border-b border-[#C9A86A]/20 pb-6">
+          <div className="space-y-3">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em]">
               <CheckCircle className="w-3.5 h-3.5" />
-              Scene IV • Verified Guest Voices
+              Scene V • Verified Guest Voices
             </div>
-            <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text">
-              Guest Testimonials
+            <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal gold-gradient-text leading-tight">
+              <StaggerText text="What Our Guests Experience" />
             </h2>
+            <p className="text-xs sm:text-sm text-[#F8F4EC]/75 max-w-lg font-light leading-relaxed">
+              Real feedback from thousands of satisfied families, food bloggers, and local diners in Tirunelveli.
+            </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               onClick={handlePrev}
-              className="w-11 h-11 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] flex items-center justify-center hover:bg-[#C9A86A] hover:text-[#071310] transition-colors"
+              className="w-12 h-12 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] flex items-center justify-center hover:bg-[#C9A86A] hover:text-[#071310] transition-colors"
               aria-label="Previous Review"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
             <button
               onClick={handleNext}
-              className="w-11 h-11 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] flex items-center justify-center hover:bg-[#C9A86A] hover:text-[#071310] transition-colors"
+              className="w-12 h-12 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] flex items-center justify-center hover:bg-[#C9A86A] hover:text-[#071310] transition-colors"
               aria-label="Next Review"
             >
               <ChevronRight className="w-5 h-5" />
@@ -50,57 +54,80 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
           </div>
         </div>
 
+        {/* Testimonial Feature Stage Card */}
         {currentReview && (
-          <div className="glass-panel rounded-3xl p-8 sm:p-14 border border-[#C9A86A]/30 relative overflow-hidden shadow-2xl">
-            <Quote className="w-28 h-28 text-[#C9A86A]/10 absolute -top-4 -left-4 pointer-events-none" />
+          <div className="glass-panel rounded-3xl p-8 sm:p-14 border border-[#C9A86A]/30 relative overflow-hidden shadow-2xl space-y-8">
+            <Quote className="w-32 h-32 text-[#C9A86A]/10 absolute -top-6 -left-6 pointer-events-none" />
 
             <div className="space-y-8 relative z-10 max-w-4xl mx-auto text-center">
-              <div className="flex items-center justify-center gap-1 text-[#C9A86A]">
-                {Array.from({ length: 5 }).map((_, i) => (
+              {/* Star Rating Bar */}
+              <div className="flex items-center justify-center gap-1.5 text-[#C9A86A]">
+                {Array.from({ length: currentReview.rating || 5 }).map((_, i) => (
                   <Star key={i} className="w-5 h-5 fill-[#C9A86A]" />
                 ))}
               </div>
 
+              {/* Large Editorial Quote */}
               <blockquote className="font-serif text-2xl sm:text-4xl font-normal text-[#F8F4EC] leading-relaxed italic">
                 "{currentReview.reviewText}"
               </blockquote>
 
+              {/* Reviewer Meta Details */}
               <div className="flex flex-col items-center gap-2 pt-4">
                 <img
                   src={currentReview.avatar}
                   alt={currentReview.author}
-                  className="w-14 h-14 rounded-full object-cover border-2 border-[#C9A86A]"
+                  className="w-16 h-16 rounded-full object-cover border-2 border-[#C9A86A] shadow-xl"
                 />
-                <h4 className="font-serif text-xl font-semibold text-[#F8F4EC]">{currentReview.author}</h4>
-                <span className="text-xs text-[#C9A86A] uppercase tracking-widest">{currentReview.badge}</span>
+                <h4 className="font-serif text-2xl font-normal text-[#F8F4EC]">{currentReview.author}</h4>
+                <span className="text-xs text-[#C9A86A] uppercase tracking-widest font-semibold">{currentReview.badge}</span>
+                {currentReview.date && (
+                  <span className="text-[11px] text-[#F8F4EC]/60 font-light">{currentReview.date}</span>
+                )}
               </div>
+
+              {/* Dishes Tried Pills */}
+              {currentReview.dishesTried && (
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+                  {currentReview.dishesTried.map((dishName, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 rounded-full bg-[#102A22]/80 border border-[#C9A86A]/30 text-[11px] text-[#C9A86A]"
+                    >
+                      • {dishName}
+                    </span>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         )}
       </section>
 
-      {/* 2. LUXURY RESERVATION LOUNGE */}
-      <section>
+      {/* 2. SCENE VI • LUXURY TABLE RESERVATION LOUNGE SUITE */}
+      <section className="space-y-12" data-cursor-text="RESERVE">
         <div className="glass-panel rounded-3xl p-8 sm:p-14 border border-[#C9A86A]/30 relative overflow-hidden shadow-2xl">
-          <div className="max-w-3xl mx-auto space-y-8">
-            <div className="text-center space-y-3">
-              <span className="px-4 py-1.5 rounded-full bg-[#102A22] text-[#C9A86A] text-xs font-medium uppercase tracking-[0.2em] border border-[#C9A86A]/30">
-                Scene V • Luxury Table Reservation Suite
+          <div className="max-w-4xl mx-auto space-y-10">
+            <div className="text-center space-y-4">
+              <span className="px-4 py-1.5 rounded-full bg-[#102A22] text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em] border border-[#C9A86A]/40 inline-flex items-center gap-2">
+                <Calendar className="w-3.5 h-3.5" />
+                Scene VI • Luxury Table Reservation Suite
               </span>
-              <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text">
-                Book Your Table at D'PARKZ
+              <h2 className="font-serif text-5xl sm:text-7xl font-normal gold-gradient-text leading-tight">
+                <StaggerText text="Book Your Table at D'PARKZ" />
               </h2>
-              <p className="text-xs sm:text-sm text-[#F8F4EC]/80 font-light">
-                Guarantee your garden outdoor table or indoor AC seating with instant WhatsApp confirmation.
+              <p className="text-xs sm:text-base text-[#F8F4EC]/80 max-w-xl mx-auto font-light leading-relaxed">
+                Guarantee your outdoor garden table under fairy lights or plush indoor AC seating with instant WhatsApp confirmation.
               </p>
             </div>
 
+            {/* Embedded Reservation Form Component */}
             <ReservationForm onSuccessData={onReservationSuccess} />
           </div>
         </div>
       </section>
 
-      {/* 3. LOCATION & ARRIVAL HUB */}
+      {/* 3. SCENE VII • LOCATION & ARRIVAL HUB */}
       <section>
         <LocationSection />
       </section>
