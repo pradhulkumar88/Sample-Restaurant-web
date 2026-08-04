@@ -8,6 +8,8 @@ export const TestimonialsSection = ({ setActiveTab }) => {
 
   const currentReview = reviewsList[activeReviewIndex];
 
+  if (!currentReview) return null;
+
   const handlePrev = () => {
     setActiveReviewIndex(prev => (prev > 0 ? prev - 1 : reviewsList.length - 1));
   };

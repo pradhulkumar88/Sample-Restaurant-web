@@ -8,6 +8,8 @@ export const CulinaryHorizontalShowcase = () => {
   const { showToast } = useToast();
   const campaignDishes = menuDishes.filter(d => d.isChefSpecial || d.isPopular).slice(0, 5);
 
+  if (!campaignDishes || campaignDishes.length === 0) return null;
+
   const handleOrder = (dish) => {
     showToast(`Added "${dish.name}" to your order list!`, 'success');
   };

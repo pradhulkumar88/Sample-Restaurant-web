@@ -11,6 +11,8 @@ export const SignatureDishesSection = ({ setActiveTab }) => {
 
   const activeDish = signatureDishes[activeIndex];
 
+  if (!activeDish) return null;
+
   const handleOrder = (dish) => {
     showToast(`Added "${dish.name}" to your order list!`, 'success');
   };
