@@ -9,9 +9,12 @@ export const CustomCursor = () => {
     const updateMousePosition = (e) => {
       setMousePosition({ x: e.clientX, y: e.clientY });
 
-      // Check if hovering interactive elements
+      // Safely check if hovering interactive elements
       const target = e.target;
-      const isInteractive = target.closest('button, a, input, select, textarea, [role="button"], .cursor-pointer');
+      const isInteractive = target && typeof target.closest === 'function'
+        ? target.closest('button, a, input, select, textarea, [role="button"], .cursor-pointer')
+        : false;
+
       setIsHovered(!!isInteractive);
     };
 
