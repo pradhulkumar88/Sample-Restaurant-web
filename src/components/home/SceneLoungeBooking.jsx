@@ -4,7 +4,6 @@ import { Star, Quote, ChevronLeft, ChevronRight, CheckCircle, Calendar, ShieldCh
 import { reviewsList, reviewsStats } from '../../data/reviewsData';
 import { ReservationForm } from '../reservation/ReservationForm';
 import { LocationSection } from '../location/LocationSection';
-import { StaggerText } from '../common/StaggerText';
 
 export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
@@ -19,7 +18,7 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
   };
 
   return (
-    <div className="space-y-12 sm:space-y-16 py-8 max-w-7xl mx-auto px-4 sm:px-8">
+    <div className="space-y-12 sm:space-y-16 py-8 max-w-7xl mx-auto px-4 sm:px-8 relative z-10">
       {/* 1. SCENE V • VERIFIED GUEST VOICES SHOWCASE */}
       <section className="space-y-12">
         <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-6 border-b border-[#C9A86A]/20 pb-6">
@@ -28,10 +27,10 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
               <CheckCircle className="w-3.5 h-3.5" />
               Scene V • Verified Guest Voices
             </div>
-            <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal gold-gradient-text leading-tight">
-              <StaggerText text="What Our Guests Experience" />
+            <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal gold-gradient-text leading-tight tracking-tight">
+              What Our Guests Experience
             </h2>
-            <p className="text-xs sm:text-sm text-[#F8F4EC]/75 max-w-lg font-light leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#F8F4EC]/85 max-w-lg font-light leading-relaxed">
               Real feedback from thousands of satisfied families, food bloggers, and local diners in Tirunelveli.
             </p>
           </div>
@@ -113,10 +112,10 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
                 <Calendar className="w-3.5 h-3.5" />
                 Scene VI • Luxury Table Reservation Suite
               </span>
-              <h2 className="font-serif text-5xl sm:text-7xl font-normal gold-gradient-text leading-tight">
-                <StaggerText text="Book Your Table at D'PARKZ" />
+              <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text leading-tight tracking-tight">
+                Book Your Table at D'PARKZ
               </h2>
-              <p className="text-xs sm:text-base text-[#F8F4EC]/80 max-w-xl mx-auto font-light leading-relaxed">
+              <p className="text-xs sm:text-base text-[#F8F4EC]/85 max-w-xl mx-auto font-light leading-relaxed">
                 Guarantee your outdoor garden table under fairy lights or plush indoor AC seating with instant WhatsApp confirmation.
               </p>
             </div>

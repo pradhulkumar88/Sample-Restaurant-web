@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Award, Star, Compass, Flame, ShieldCheck } from 'lucide-react';
-import { StaggerText } from '../common/StaggerText';
 import { ParallaxImage } from '../common/ParallaxImage';
 
 export const SceneSanctuary = () => {
@@ -41,17 +40,17 @@ export const SceneSanctuary = () => {
       </div>
 
       {/* Main Chapter Content Stage */}
-      <div className="space-y-16 relative z-10">
+      <div className="space-y-12 relative z-10">
 
         {/* Chapter Header */}
-        <div className="space-y-4">
+        <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-[11px] font-medium uppercase tracking-[0.25em]">
             <Sparkles className="w-3.5 h-3.5" />
             Scene I • The Outdoor Sanctuary
           </div>
 
-          <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal text-[#F8F4EC] leading-[1.05] tracking-tight">
-            <StaggerText text="A Garden Sanctuary Under Fairy-Lit Canopies" />
+          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-[#F8F4EC] leading-[1.05] tracking-tight">
+            A Garden Sanctuary Under Fairy-Lit Canopies
           </h2>
         </div>
 

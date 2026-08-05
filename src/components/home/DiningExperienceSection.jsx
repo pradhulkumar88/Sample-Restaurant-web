@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Moon, Users, Car, Heart, ShieldCheck, ArrowUpRight } from 'lucide-react';
-import { StaggerText } from '../common/StaggerText';
 
 export const DiningExperienceSection = () => {
   const [activeTab, setActiveTab] = useState(0);
@@ -50,15 +49,15 @@ export const DiningExperienceSection = () => {
   ];
 
   return (
-    <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+    <section className="py-10 sm:py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12 relative z-10">
       {/* Chapter Intro Header */}
       <div className="text-center max-w-3xl mx-auto space-y-4">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em]">
           <Moon className="w-3.5 h-3.5" />
           Scene IV • Atmospheric Spaces
         </div>
-        <h2 className="font-serif text-5xl sm:text-7xl font-normal gold-gradient-text leading-tight">
-          <StaggerText text="Atmosphere Crafted for Every Occasion" />
+        <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text leading-tight tracking-tight">
+          Atmosphere Crafted for Every Occasion
         </h2>
         <p className="text-sm sm:text-base text-[#F8F4EC]/80 max-w-xl mx-auto font-light leading-relaxed">
           Whether it's an intimate candlelit dinner or a festive family gathering, our outdoor and indoor spaces are designed for effortless comfort.

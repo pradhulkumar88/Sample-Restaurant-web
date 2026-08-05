@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Sparkles, Star, PlusCircle, Award, Flame, ArrowRight, ArrowLeft } from 'lucide-react';
 import { menuDishes } from '../../data/menuData';
 import { useToast } from '../../context/ToastContext';
-import { StaggerText } from '../common/StaggerText';
 
 export const CulinaryHorizontalShowcase = () => {
   const { showToast } = useToast();
@@ -53,18 +52,18 @@ export const CulinaryHorizontalShowcase = () => {
   ];
 
   return (
-    <section className="py-10 sm:py-14 space-y-8 overflow-hidden">
+    <section className="py-10 sm:py-14 space-y-8 overflow-hidden relative z-10">
       {/* Chapter Intro Header */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-start md:items-end justify-between gap-6">
         <div className="space-y-3">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em]">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Sparkles className="w-3.5 h-3.5 text-[#C9A86A]" />
             Chapter II • Culinary Advertising Exhibition
           </div>
-          <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal gold-gradient-text leading-tight">
-            <StaggerText text="The Signature Culinary Collections" />
+          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal gold-gradient-text leading-tight tracking-tight">
+            The Signature Culinary Collections
           </h2>
-          <p className="text-xs sm:text-sm text-[#F8F4EC]/75 max-w-xl font-light leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#F8F4EC]/85 max-w-xl font-light leading-relaxed">
             Swipe horizontally to explore our high-fashion culinary creations, crafted with local ingredients and slow wood-fire cooking.
           </p>
         </div>

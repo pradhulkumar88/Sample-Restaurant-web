@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { MapPin, Navigation, Copy, Clock, Car, Compass, Lightbulb, ShieldCheck, Sparkles, CheckCircle2, Calendar, Wind } from 'lucide-react';
 import { restaurantData } from '../../data/restaurantData';
 import { useToast } from '../../context/ToastContext';
-import { StaggerText } from '../common/StaggerText';
 
 export const LocationSection = () => {
   const { showToast } = useToast();
@@ -16,17 +15,17 @@ export const LocationSection = () => {
   const tipIcons = [Sparkles, Calendar, Wind];
 
   return (
-    <div className="space-y-8 py-4 sm:py-6">
+    <div className="space-y-8 py-4 sm:py-6 relative z-10">
       {/* Header Info Banner */}
-      <div className="text-center max-w-3xl mx-auto space-y-4">
+      <div className="text-center max-w-3xl mx-auto space-y-3">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em]">
           <MapPin className="w-3.5 h-3.5 text-[#C9A86A]" />
           Scene VII • Arrival & Location Hub
         </div>
-        <h2 className="font-serif text-5xl sm:text-7xl font-normal gold-gradient-text leading-tight">
-          <StaggerText text="Find Us in Tirunelveli" />
+        <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text leading-tight tracking-tight">
+          Find Us in Tirunelveli
         </h2>
-        <p className="text-xs sm:text-base text-[#F8F4EC]/80 font-light max-w-xl mx-auto leading-relaxed">
+        <p className="text-xs sm:text-base text-[#F8F4EC]/85 font-light max-w-xl mx-auto leading-relaxed">
           Conveniently located on North Bye-Pass Road, opposite District Science Centre.
         </p>
       </div>
