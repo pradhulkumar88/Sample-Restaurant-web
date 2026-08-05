@@ -11,7 +11,7 @@ export const menuCategories = [
 ];
 
 export const menuDishes = [
-  // BIRYANI
+  // BIRYANI & RICE
   {
     id: "b1",
     name: "D'PARKZ Special Dum Biryani",
@@ -28,10 +28,24 @@ export const menuDishes = [
   },
   {
     id: "b2",
-    name: "Nellai Traditional Chicken Biryani",
+    name: "Mutton Biryani",
+    category: "biryani",
+    price: 350,
+    description: "Authentic Seeraga Samba mutton dum biryani slow-steamed over wood fire in traditional clay pots.",
+    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: true,
+    spiceLevel: 3,
+    rating: 4.9,
+    calories: "690 kcal"
+  },
+  {
+    id: "b3",
+    name: "Chicken Biriyani",
     category: "biryani",
     price: 280,
-    description: "Authentic South Tamil Nadu style chicken biryani served with spicy brinjal curry (Ennai Kathirikai) and cold onion raita.",
+    description: "Traditional Nellai style wood-fired chicken dum biryani served with spicy brinjal curry and cold onion raita.",
     image: "https://images.unsplash.com/photo-1633945274405-b6c8069047b0?q=80&w=800&auto=format&fit=crop",
     isVeg: false,
     isPopular: true,
@@ -41,28 +55,70 @@ export const menuDishes = [
     calories: "590 kcal"
   },
   {
-    id: "b3",
-    name: "Garden Mushroom & Veg Dum Biryani",
+    id: "b4",
+    name: "Egg Biryani",
     category: "biryani",
-    price: 240,
-    description: "Fresh button mushrooms, green peas, and paneer cubes layered with aromatic basmati rice and fresh mint herbs.",
-    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: false,
-    isChefSpecial: true,
-    spiceLevel: 1,
+    price: 220,
+    description: "Aromatic Seeraga Samba rice cooked with spiced boiled eggs, caramelized onions & ancestral dum masalas.",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: false,
+    spiceLevel: 2,
     rating: 4.7,
-    calories: "450 kcal"
+    calories: "480 kcal"
+  },
+  {
+    id: "b5",
+    name: "Veg Fried Rice",
+    category: "biryani",
+    price: 190,
+    description: "Wok-fried jasmine rice with garden fresh carrots, beans, bell peppers & spring onions.",
+    image: "https://images.unsplash.com/photo-1512058564366-18510be2db19?q=80&w=800&auto=format&fit=crop",
+    isVeg: true,
+    isPopular: true,
+    isChefSpecial: false,
+    spiceLevel: 1,
+    rating: 4.6,
+    calories: "380 kcal"
   },
 
-  // STARTERS
+  // STARTERS & HIGHLIGHTS
   {
     id: "s1",
-    name: "D'PARKZ Dragon Chicken",
+    name: "Dynamite Chicken",
     category: "starters",
     price: 290,
-    description: "Crispy fried chicken strips tossed with roasted cashew nuts, bell peppers, chilli garlic sauce, and spring onions.",
-    image: "https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=800&auto=format&fit=crop",
+    description: "Crispy fried chicken bites tossed in signature creamy spicy dynamite mayo sauce.",
+    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: true,
+    spiceLevel: 3,
+    rating: 4.9,
+    calories: "490 kcal"
+  },
+  {
+    id: "s2",
+    name: "Dynamite Prawn",
+    category: "starters",
+    price: 360,
+    description: "Golden fried jumbo tiger prawns drenched in velvety dynamite mayo sauce.",
+    image: "https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: true,
+    spiceLevel: 3,
+    rating: 4.9,
+    calories: "460 kcal"
+  },
+  {
+    id: "s3",
+    name: "Dragon Chicken",
+    category: "starters",
+    price: 280,
+    description: "Wok-tossed spicy Indo-Chinese chicken strips with roasted cashews, chili garlic paste & capsicum.",
+    image: "https://images.unsplash.com/photo-1525755662778-989d0524087e?q=80&w=800&auto=format&fit=crop",
     isVeg: false,
     isPopular: true,
     isChefSpecial: true,
@@ -71,132 +127,116 @@ export const menuDishes = [
     calories: "480 kcal"
   },
   {
-    id: "s2",
-    name: "Chettinad Pepper Chicken Fry",
+    id: "s4",
+    name: "Crab Lollipop",
     category: "starters",
-    price: 270,
-    description: "Tender chicken morsels pan-fried with freshly crushed black peppercorns, curry leaves, and caramelized shallots.",
-    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop",
-    isVeg: false,
-    isPopular: true,
-    isChefSpecial: false,
-    spiceLevel: 3,
-    rating: 4.8,
-    calories: "420 kcal"
-  },
-  {
-    id: "s3",
-    name: "Crispy Honey Chilli Lotus Stem & Mushroom",
-    category: "starters",
-    price: 250,
-    description: "Wok-tossed crispy mushroom & lotus stem slices glazed in sweet honey, soy sauce, and toasted sesame seeds.",
-    image: "https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: false,
-    isChefSpecial: false,
-    spiceLevel: 1,
-    rating: 4.6,
-    calories: "340 kcal"
-  },
-
-  // TANDOORI
-  {
-    id: "t1",
-    name: "Royal Tandoori Platter (Non-Veg)",
-    category: "tandoori",
-    price: 590,
-    description: "Assortment of Chicken Tikka, Malai Murgh Kebab, Mutton Seekh Kebab, and Tandoori Prawns cooked over charcoal.",
-    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop",
+    price: 320,
+    description: "Crispy battered minced crab meat lollipops served with sweet chili sauce & tartare dip.",
+    image: "https://images.unsplash.com/photo-1534422298391-e4f8c172dddb?q=80&w=800&auto=format&fit=crop",
     isVeg: false,
     isPopular: true,
     isChefSpecial: true,
     spiceLevel: 2,
-    rating: 4.9,
-    calories: "720 kcal"
+    rating: 4.8,
+    calories: "410 kcal"
   },
   {
-    id: "t2",
-    name: "Paneer Tikka Angaara",
-    category: "tandoori",
-    price: 280,
-    description: "Farm-fresh cottage cheese marinated in hung curd, Kashmiri chilli paste, and smoked in a traditional clay oven.",
-    image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
+    id: "s5",
+    name: "Fish Finger",
+    category: "starters",
+    price: 290,
+    description: "Crispy golden crumb-coated sea fish fingers served with house mint garlic tartare dip.",
+    image: "https://images.unsplash.com/photo-1535400255456-984241443b29?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: false,
+    spiceLevel: 1,
+    rating: 4.7,
+    calories: "390 kcal"
+  },
+  {
+    id: "s6",
+    name: "Popcorn Chicken",
+    category: "starters",
+    price: 240,
+    description: "Bite-sized crunchy seasoned chicken popcorn bites served with spicy dipping sauce.",
+    image: "https://images.unsplash.com/photo-1562967914-608f82629710?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
     isPopular: true,
     isChefSpecial: false,
     spiceLevel: 2,
     rating: 4.7,
-    calories: "390 kcal"
+    calories: "420 kcal"
   },
 
-  // CHINESE
+  // TANDOORI & GRILL
+  {
+    id: "t1",
+    name: "Chicken Tandoori Platters",
+    category: "tandoori",
+    price: 490,
+    description: "Charcoal-charred spiced chicken tandoori halves served with mint chutney, butter naan & lemon wedges.",
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: true,
+    spiceLevel: 2,
+    rating: 4.9,
+    calories: "650 kcal"
+  },
+  {
+    id: "t2",
+    name: "Grilled Chicken",
+    category: "tandoori",
+    price: 340,
+    description: "Herb & pepper marinated charcoal-grilled full chicken served with garlic dip and garden fresh salad.",
+    image: "https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?q=80&w=800&auto=format&fit=crop",
+    isVeg: false,
+    isPopular: true,
+    isChefSpecial: true,
+    spiceLevel: 2,
+    rating: 4.8,
+    calories: "580 kcal"
+  },
+  {
+    id: "t3",
+    name: "Butter Naan",
+    category: "tandoori",
+    price: 60,
+    description: "Soft clay tandoor oven baked naan bread generously brushed with pure country farm butter.",
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?q=80&w=800&auto=format&fit=crop",
+    isVeg: true,
+    isPopular: true,
+    isChefSpecial: false,
+    spiceLevel: 0,
+    rating: 4.9,
+    calories: "220 kcal"
+  },
+
+  // CHINESE & NOODLES
   {
     id: "c1",
-    name: "Schezwan Triple Fried Rice",
+    name: "Chicken Noodles",
     category: "chinese",
-    price: 270,
-    description: "A fiery combination of wok-fried rice, crispy noodles, and spicy Schezwan gravy with shredded chicken & egg.",
+    price: 240,
+    description: "High-flame wok tossed Hakka chicken noodles with shredded vegetables, soy sauce & white pepper.",
     image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?q=80&w=800&auto=format&fit=crop",
     isVeg: false,
     isPopular: true,
     isChefSpecial: false,
-    spiceLevel: 3,
+    spiceLevel: 2,
     rating: 4.8,
-    calories: "550 kcal"
-  },
-  {
-    id: "c2",
-    name: "Crispy Veg Hakka Noodles",
-    category: "chinese",
-    price: 220,
-    description: "Thin noodles wok-tossed on high flame with crunchy shredded carrots, cabbage, capsicum, and white pepper.",
-    image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: false,
-    isChefSpecial: false,
-    spiceLevel: 1,
-    rating: 4.6,
-    calories: "380 kcal"
+    calories: "520 kcal"
   },
 
-  // SOUPS
-  {
-    id: "sp1",
-    name: "Nattu Kozhi Saaru (Country Chicken Soup)",
-    category: "soups",
-    price: 180,
-    description: "Traditional herbal soup simmered with country chicken bone marrow, black pepper, coriander seeds, and ginger.",
-    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?q=80&w=800&auto=format&fit=crop",
-    isVeg: false,
-    isPopular: true,
-    isChefSpecial: true,
-    spiceLevel: 3,
-    rating: 4.9,
-    calories: "180 kcal"
-  },
-  {
-    id: "sp2",
-    name: "Cream of Sweet Corn & Mushroom Soup",
-    category: "soups",
-    price: 150,
-    description: "Rich velvety soup prepared with fresh sweet corn kernel reduction, button mushroom slices, and fresh cream.",
-    image: "https://images.unsplash.com/photo-1607528971899-2e89e6c0ec69?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: false,
-    isChefSpecial: false,
-    spiceLevel: 0,
-    rating: 4.5,
-    calories: "160 kcal"
-  },
-
-  // DESSERTS
+  // DESSERTS & SHAKES
   {
     id: "d1",
-    name: "D'PARKZ Royal Special Falooda",
+    name: "D Parkz Special Falooda",
     category: "desserts",
     price: 220,
-    description: "Multi-layered luxury desert with rose syrup, basil seeds, vermicelli, rich dry fruits, vanilla ice cream, and tutti-frutti.",
-    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=800&auto=format&fit=crop",
+    description: "Royal multi-layered dessert with rose syrup, basil seeds, vermicelli, rich dry fruits, vanilla ice cream, and tutti-frutti.",
+    image: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop",
     isVeg: true,
     isPopular: true,
     isChefSpecial: true,
@@ -206,76 +246,60 @@ export const menuDishes = [
   },
   {
     id: "d2",
-    name: "Hot Gulab Jamun with Saffron Kulfi",
+    name: "Sizzling Chocolate Fudge Brownie",
     category: "desserts",
-    price: 170,
-    description: "Soft melt-in-the-mouth khoya gulab jamuns served hot alongside artisanal matka kulfi topped with pistachios.",
-    image: "https://images.unsplash.com/photo-1541781774459-bb2af2f05b55?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: true,
-    isChefSpecial: false,
-    spiceLevel: 0,
-    rating: 4.8,
-    calories: "350 kcal"
-  },
-
-  // SMOOTHIES
-  {
-    id: "sm1",
-    name: "Garden Fresh Avocado & Honey Smoothie",
-    category: "smoothies",
-    price: 190,
-    description: "Creamy Hass avocado blended with organic wild forest honey, chilled almond milk, and chia seeds.",
-    image: "https://images.unsplash.com/photo-1553530666-ba11a7da3888?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: true,
-    isChefSpecial: true,
-    spiceLevel: 0,
-    rating: 4.9,
-    calories: "280 kcal"
-  },
-  {
-    id: "sm2",
-    name: "Tropical Mango Mint Chiller",
-    category: "smoothies",
-    price: 160,
-    description: "Alphonso mango pulp blended with fresh mint leaves, Greek yogurt, and crushed iced crystals.",
-    image: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=800&auto=format&fit=crop",
-    isVeg: true,
-    isPopular: false,
-    isChefSpecial: false,
-    spiceLevel: 0,
-    rating: 4.7,
-    calories: "220 kcal"
-  },
-
-  // BEVERAGES
-  {
-    id: "bv1",
-    name: "Fresh Elaneer Payasam (Tender Coconut Drink)",
-    category: "beverages",
-    price: 150,
-    description: "Cold refreshing local tender coconut water & fresh coconut jelly pulp lightly sweetened with cardamoms.",
-    image: "https://images.unsplash.com/photo-1525385133512-2f3bdd039054?q=80&w=800&auto=format&fit=crop",
+    price: 240,
+    description: "Hot gooey chocolate brownie served on a sizzler plate with a scoop of vanilla ice cream & hot chocolate fudge.",
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?q=80&w=800&auto=format&fit=crop",
     isVeg: true,
     isPopular: true,
     isChefSpecial: true,
     spiceLevel: 0,
     rating: 5.0,
-    calories: "140 kcal"
+    calories: "490 kcal"
+  },
+  {
+    id: "d3",
+    name: "Caramel Custard",
+    category: "desserts",
+    price: 180,
+    description: "Silky smooth classic baked caramel custard dessert coated with amber golden caramel syrup.",
+    image: "https://images.unsplash.com/photo-1528975604071-b4dc52a2d18c?q=80&w=800&auto=format&fit=crop",
+    isVeg: true,
+    isPopular: true,
+    isChefSpecial: false,
+    spiceLevel: 0,
+    rating: 4.8,
+    calories: "280 kcal"
+  },
+
+  // SMOOTHIES & BEVERAGES
+  {
+    id: "bv1",
+    name: "Blue Blossom Milkshake",
+    category: "beverages",
+    price: 180,
+    description: "Signature blue curacao & vanilla blossom cream shake topped with whipped cream & gold sprinkles.",
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?q=80&w=800&auto=format&fit=crop",
+    isVeg: true,
+    isPopular: true,
+    isChefSpecial: true,
+    spiceLevel: 0,
+    rating: 4.9,
+    calories: "310 kcal"
   },
   {
     id: "bv2",
-    name: "Sparkling Blue Lagoon Mocktail",
+    name: "Mango Lassi",
     category: "beverages",
-    price: 140,
-    description: "Blue Curacao syrup infused with fresh lime juice, mint sprigs, and fizzy sparkling soda water.",
-    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?q=80&w=800&auto=format&fit=crop",
+    price: 150,
+    description: "Creamy chilled Alphonso mango yogurt drink topped with saffron threads & crushed pistachios.",
+    image: "https://images.unsplash.com/photo-1623065422902-30a2d299bbe4?q=80&w=800&auto=format&fit=crop",
     isVeg: true,
-    isPopular: false,
+    isPopular: true,
     isChefSpecial: false,
     spiceLevel: 0,
-    rating: 4.6,
-    calories: "120 kcal"
+    rating: 4.8,
+    calories: "240 kcal"
   }
 ];
