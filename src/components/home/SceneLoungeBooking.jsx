@@ -5,6 +5,7 @@ import { reviewsList, reviewsStats } from '../../data/reviewsData';
 import { ReservationForm } from '../reservation/ReservationForm';
 import { LocationSection } from '../location/LocationSection';
 import { FaqSection } from './FaqSection';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
@@ -28,8 +29,9 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
               <CheckCircle className="w-3.5 h-3.5" />
               Scene V • Verified Guest Voices
             </div>
-            <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal gold-gradient-text leading-tight tracking-tight">
+            <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl gold-gradient-text leading-tight tracking-tight relative inline-block">
               What Our Guests Experience
+              <StickerBadge text="5-Star Love" rotate={7} className="absolute -top-5 -right-6 sm:-right-20 hidden sm:inline-flex" />
             </h2>
             <p className="text-xs sm:text-sm text-[#F8F4EC]/85 max-w-lg font-light leading-relaxed">
               Real feedback from thousands of satisfied families, food bloggers, and local diners in Tirunelveli.
@@ -113,8 +115,9 @@ export const SceneLoungeBooking = ({ onReservationSuccess, setActiveTab }) => {
                 <Calendar className="w-3.5 h-3.5" />
                 Scene VI • Luxury Table Reservation Suite
               </span>
-              <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text leading-tight tracking-tight">
+              <h2 className="font-display text-4xl sm:text-6xl gold-gradient-text leading-tight tracking-tight relative inline-block">
                 Book Your Table at D'PARKZ
+                <StickerBadge text="Reserve Now" rotate={-7} className="absolute -top-5 -right-6 sm:-right-16 hidden sm:inline-flex" />
               </h2>
               <p className="text-xs sm:text-base text-[#F8F4EC]/85 max-w-xl mx-auto font-light leading-relaxed">
                 Guarantee your outdoor garden table under fairy lights or plush indoor AC seating with instant WhatsApp confirmation.

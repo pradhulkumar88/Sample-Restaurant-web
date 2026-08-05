@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ChevronDown, HelpCircle, Sparkles, MessageCircle } from 'lucide-react';
 import { faqItems } from '../../data/faqData';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const FaqSection = () => {
   const [openIdx, setOpenIdx] = useState(0);
@@ -19,8 +20,9 @@ export const FaqSection = () => {
           Scene VIII • Guidance & Inquiries
         </div>
 
-        <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text leading-tight tracking-tight">
+        <h2 className="font-display text-4xl sm:text-6xl gold-gradient-text leading-tight tracking-tight relative inline-block">
           Everything You Need to Know
+          <StickerBadge text="Quick Answers" rotate={-6} className="absolute -top-5 -right-8 sm:-right-20 hidden sm:inline-flex" />
         </h2>
 
         <p className="text-xs sm:text-sm text-[#F8F4EC]/80 font-light leading-relaxed">
@@ -55,7 +57,7 @@ export const FaqSection = () => {
                     {num}
                   </span>
 
-                  <h3 className={`font-serif text-lg sm:text-xl font-normal leading-snug transition-colors ${
+                  <h3 className={`font-display text-lg sm:text-xl leading-snug transition-colors ${
                     isOpen ? 'gold-gradient-text' : 'text-[#F8F4EC] group-hover:text-white'
                   }`}>
                     {item.question}

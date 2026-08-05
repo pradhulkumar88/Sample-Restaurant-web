@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Code, Flame, Star, PlusCircle, Sparkles, Award } from 'lucide-react';
 import { useToast } from '../../context/ToastContext';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const DeveloperFavoriteSection = () => {
   const { showToast } = useToast();
@@ -43,8 +44,9 @@ export const DeveloperFavoriteSection = () => {
           <Code className="w-3.5 h-3.5 text-[#C9A86A]" />
           Chef & Developer Handpicked Favorites
         </div>
-        <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal gold-gradient-text leading-tight tracking-tight">
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl gold-gradient-text leading-tight tracking-tight relative inline-block">
           Developer's Favorite Selection
+          <StickerBadge text="Fan Favorite" rotate={-8} className="absolute -top-5 -right-6 sm:-right-16 hidden sm:inline-flex" />
         </h2>
         <p className="text-xs sm:text-base text-[#F8F4EC]/85 max-w-xl mx-auto font-light leading-relaxed">
           Crafted for perfectionists. These two explosive Dynamite signature creations are handpicked by our lead engineers & head chefs for unmatched flavor.
@@ -98,7 +100,7 @@ export const DeveloperFavoriteSection = () => {
                   {dish.category}
                 </span>
 
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F8F4EC] group-hover:gold-gradient-text transition-colors">
+                <h3 className="font-display text-2xl sm:text-3xl text-[#F8F4EC] group-hover:gold-gradient-text transition-colors">
                   {dish.name}
                 </h3>
 

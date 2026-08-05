@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Sparkles, Star, PlusCircle, Award, Flame, ArrowRight, ArrowLeft } from 'lucide-react';
 import { menuDishes } from '../../data/menuData';
 import { useToast } from '../../context/ToastContext';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const CulinaryHorizontalShowcase = () => {
   const { showToast } = useToast();
@@ -60,8 +61,9 @@ export const CulinaryHorizontalShowcase = () => {
             <Sparkles className="w-3.5 h-3.5 text-[#C9A86A]" />
             Chapter II • Culinary Advertising Exhibition
           </div>
-          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal gold-gradient-text leading-tight tracking-tight">
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl gold-gradient-text leading-tight tracking-tight relative inline-block">
             The Signature Culinary Collections
+            <StickerBadge text="Chef's Pick" rotate={7} className="absolute -top-5 -right-4 sm:-right-10 hidden sm:inline-flex" />
           </h2>
           <p className="text-xs sm:text-sm text-[#F8F4EC]/85 max-w-xl font-light leading-relaxed">
             Swipe horizontally to explore our high-fashion culinary creations, crafted with local ingredients and slow wood-fire cooking.
@@ -138,7 +140,7 @@ export const CulinaryHorizontalShowcase = () => {
                   <span className="text-[10px] text-[#C9A86A] uppercase tracking-[0.25em] font-bold block">
                     {dish.category} • Chef's Personal Choice
                   </span>
-                  <h3 className="font-serif text-2xl sm:text-4xl font-normal text-[#F8F4EC]">
+                  <h3 className="font-display text-2xl sm:text-4xl text-[#F8F4EC]">
                     {dish.name}
                   </h3>
                   <p className="text-xs sm:text-sm text-[#F8F4EC]/80 leading-relaxed font-light">

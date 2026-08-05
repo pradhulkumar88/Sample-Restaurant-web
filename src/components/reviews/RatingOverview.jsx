@@ -65,7 +65,7 @@ export const RatingOverview = () => {
 
         {/* Right Column: Key Highlights */}
         <div className="bg-[#071310] border border-white/10 rounded-2xl p-5 space-y-3 text-xs">
-          <h4 className="font-serif text-[#C9A86A] font-bold uppercase tracking-wider text-xs border-b border-white/10 pb-2">
+          <h4 className="font-display text-[#C9A86A] uppercase tracking-wider text-xs border-b border-white/10 pb-2">
             Dining Excellence Highlights
           </h4>
           <div className="space-y-2 text-[#F8F4EC]/85">

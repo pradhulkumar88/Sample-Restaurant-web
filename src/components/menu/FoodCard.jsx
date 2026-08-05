@@ -73,7 +73,7 @@ export const FoodCard = ({ dish, onAddToOrder }) => {
       <div className="p-4 sm:p-5 flex-1 flex flex-col justify-between space-y-3">
         <div>
           <div className="flex items-start justify-between gap-2 mb-1">
-            <h4 className="font-serif text-lg sm:text-xl font-semibold text-[#F8F4EC] group-hover:text-[#C9A86A] transition-colors leading-snug">
+            <h4 className="font-display text-lg sm:text-xl text-[#F8F4EC] group-hover:text-[#C9A86A] transition-colors leading-snug">
               {dish.name}
             </h4>
           </div>

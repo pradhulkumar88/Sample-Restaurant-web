@@ -46,17 +46,21 @@ export const GalleryGrid = () => {
       {/* Luxury Visual Atmosphere Cards Grid */}
       <motion.div layout className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         <AnimatePresence>
-          {filteredPhotos.map((photo, index) => (
+          {filteredPhotos.map((photo, index) => {
+            const tilt = [-2, 2, -1.5, 1.5][index % 4];
+
+            return (
             <motion.div
               layout
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
+              initial={{ opacity: 0, scale: 0.95, rotate: tilt }}
+              animate={{ opacity: 1, scale: 1, rotate: tilt }}
               exit={{ opacity: 0, scale: 0.95 }}
+              whileHover={{ rotate: 0, scale: 1.02 }}
               transition={{ duration: 0.4 }}
               key={photo.id}
               onClick={() => handleOpenLightbox(index)}
               data-cursor-text="VIEW"
-              className="glass-card rounded-3xl overflow-hidden border border-[#C9A86A]/25 relative group cursor-pointer shadow-2xl h-[380px] flex flex-col justify-between"
+              className="glass-card rounded-3xl overflow-hidden border-2 border-[#C9A86A]/40 relative group cursor-pointer shadow-2xl h-[380px] flex flex-col justify-between"
             >
               {/* Background Photo */}
               <div className="absolute inset-0 z-0 overflow-hidden">
@@ -82,7 +86,7 @@ export const GalleryGrid = () => {
 
               {/* Bottom Card Title & Subtitle */}
               <div className="relative z-10 p-6 space-y-1.5 bg-gradient-to-t from-[#071310] via-[#071310]/85 to-transparent pt-10">
-                <h4 className="font-serif text-2xl font-normal text-[#F8F4EC] group-hover:gold-gradient-text transition-colors">
+                <h4 className="font-display text-2xl text-[#F8F4EC] group-hover:gold-gradient-text transition-colors">
                   {photo.title}
                 </h4>
                 <p className="text-xs text-[#F8F4EC]/75 font-light line-clamp-2 leading-relaxed">
@@ -90,7 +94,8 @@ export const GalleryGrid = () => {
                 </p>
               </div>
             </motion.div>
-          ))}
+            );
+          })}
         </AnimatePresence>
       </motion.div>
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Flame, Sparkles, Award, Utensils, CheckCircle2, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { StaggerText } from '../common/StaggerText';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const SceneDumCraft = () => {
   const [activePillar, setActivePillar] = useState(0);
@@ -55,8 +56,9 @@ export const SceneDumCraft = () => {
           <Flame className="w-3.5 h-3.5 text-[#C9A86A]" />
           Scene II • Wood-Fired Culinary Craft
         </div>
-        <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-[#F8F4EC] leading-tight tracking-tight">
+        <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[#F8F4EC] leading-tight tracking-tight relative inline-block">
           The Art of Slow Dum Preparation
+          <StickerBadge text="Chef's Secret" rotate={7} className="absolute -top-10 -right-4 sm:-right-28 hidden sm:inline-flex" />
         </h2>
         <p className="text-xs sm:text-sm text-[#F8F4EC]/80 font-light leading-relaxed">
           We preserve ancestral cooking techniques. Every pot of biryani is sealed with dough and slow-steamed to lock in natural juices, aroma, and tenderness.
@@ -68,6 +70,9 @@ export const SceneDumCraft = () => {
 
         {/* Left Column: High-Fashion Photography Mask (6 Cols) */}
         <div className="lg:col-span-6 relative flex flex-col" data-cursor-text="CRAFT">
+          {/* Rotated Accent Sticker */}
+          <StickerBadge text="Slow-Steamed" rotate={6} className="absolute -top-4 -right-2 sm:-right-4 z-20" />
+
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPillar.num}
@@ -95,7 +100,7 @@ export const SceneDumCraft = () => {
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#C9A86A] font-bold block">
                   Pillar {currentPillar.num} • {currentPillar.subtitle}
                 </span>
-                <h3 className="font-serif text-2xl font-normal text-[#F8F4EC]">
+                <h3 className="font-display text-2xl text-[#F8F4EC]">
                   {currentPillar.title}
                 </h3>
                 <p className="text-xs text-[#F8F4EC]/80 font-light leading-relaxed">
@@ -135,7 +140,7 @@ export const SceneDumCraft = () => {
                     </span>
                   </div>
 
-                  <h4 className={`font-serif text-lg font-semibold transition-colors ${
+                  <h4 className={`font-display text-lg transition-colors ${
                     isSelected ? 'gold-gradient-text' : 'text-[#F8F4EC]'
                   }`}>
                     {p.title}

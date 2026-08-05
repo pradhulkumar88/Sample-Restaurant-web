@@ -2,6 +2,7 @@ import React from 'react';
 import { Sparkles, Calendar, PartyPopper } from 'lucide-react';
 import { EventCard } from '../components/events/EventCard';
 import { eventTypes } from '../data/eventsData';
+import { StickerBadge } from '../components/common/StickerBadge';
 
 export const EventsPage = ({ openEventModal }) => {
   return (
@@ -12,8 +13,9 @@ export const EventsPage = ({ openEventModal }) => {
           <PartyPopper className="w-3.5 h-3.5 text-[#C9A86A]" />
           Parties, Banquets & Gatherings
         </div>
-        <h1 className="font-serif text-4xl sm:text-5xl font-normal gold-gradient-text">
+        <h1 className="font-display text-4xl sm:text-5xl gold-gradient-text relative inline-block">
           Host Unforgettable Celebrations
+          <StickerBadge text="Let's Party" rotate={-7} className="absolute -top-5 -right-4 sm:-right-14 hidden sm:inline-flex" />
         </h1>
         <p className="text-xs text-[#F8F4EC]/80">
           From intimate birthday garden bashes to grand wedding receptions & corporate banquets, we tailor every detail.

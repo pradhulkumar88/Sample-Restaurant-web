@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { MapPin, Navigation, Copy, Clock, Car, Compass, Lightbulb, ShieldCheck, Sparkles, CheckCircle2, Calendar, Wind } from 'lucide-react';
 import { restaurantData } from '../../data/restaurantData';
 import { useToast } from '../../context/ToastContext';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const LocationSection = () => {
   const { showToast } = useToast();
@@ -22,8 +23,9 @@ export const LocationSection = () => {
           <MapPin className="w-3.5 h-3.5 text-[#C9A86A]" />
           Scene VII • Arrival & Location Hub
         </div>
-        <h2 className="font-serif text-4xl sm:text-6xl font-normal gold-gradient-text leading-tight tracking-tight">
+        <h2 className="font-display text-4xl sm:text-6xl gold-gradient-text leading-tight tracking-tight relative inline-block">
           Find Us in Tirunelveli
+          <StickerBadge text="Easy Access" rotate={6} className="absolute -top-5 -right-6 sm:-right-16 hidden sm:inline-flex" />
         </h2>
         <p className="text-xs sm:text-base text-[#F8F4EC]/85 font-light max-w-xl mx-auto leading-relaxed">
           Conveniently located on North Bye-Pass Road, opposite District Science Centre.
@@ -221,7 +223,7 @@ export const LocationSection = () => {
               <span className="text-xs font-bold uppercase tracking-[0.25em] gold-gradient-text block">
                 Visitor Travel Guidance
               </span>
-              <h4 className="font-serif text-2xl font-normal text-[#F8F4EC]">
+              <h4 className="font-display text-2xl text-[#F8F4EC]">
                 Essential Tips for Your Visit
               </h4>
             </div>

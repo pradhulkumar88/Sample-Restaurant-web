@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Sparkles, Award, Star, Compass, Flame, ShieldCheck } from 'lucide-react';
 import { ParallaxImage } from '../common/ParallaxImage';
+import { StickerBadge } from '../common/StickerBadge';
 
 export const SceneSanctuary = () => {
   const [activeAct, setActiveAct] = useState(0);
@@ -49,8 +50,9 @@ export const SceneSanctuary = () => {
             Scene I • The Outdoor Sanctuary
           </div>
 
-          <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-[#F8F4EC] leading-[1.05] tracking-tight">
+          <h2 className="font-display text-4xl sm:text-6xl lg:text-7xl text-[#F8F4EC] leading-[1.05] tracking-tight relative inline-block">
             A Garden Sanctuary Under Fairy-Lit Canopies
+            <StickerBadge text="Must Visit" rotate={-8} className="absolute -top-10 -right-4 sm:-right-24 hidden sm:inline-flex" />
           </h2>
         </div>
 
@@ -93,7 +95,7 @@ export const SceneSanctuary = () => {
                 </span>
               </div>
 
-              <h3 className="font-serif text-3xl sm:text-4xl font-normal text-[#F8F4EC]">
+              <h3 className="font-display text-3xl sm:text-4xl text-[#F8F4EC]">
                 {currentAct.title}
               </h3>
 
@@ -137,6 +139,9 @@ export const SceneSanctuary = () => {
               alt="D'PARKZ Garden Dining Atmosphere"
               height="h-[480px]"
             />
+
+            {/* Rotated Accent Sticker */}
+            <StickerBadge text="Garden Fresh" rotate={-7} className="absolute -top-5 left-6 z-20" />
 
             {/* Overlapping Inset Photo */}
             <motion.div

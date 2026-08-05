@@ -4,6 +4,7 @@ import { MenuControls } from '../components/menu/MenuControls';
 import { FoodCard } from '../components/menu/FoodCard';
 import { menuDishes } from '../data/menuData';
 import { Utensils, Flame, Sparkles } from 'lucide-react';
+import { StickerBadge } from '../components/common/StickerBadge';
 
 export const MenuPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
@@ -53,8 +54,9 @@ export const MenuPage = () => {
           <Utensils className="w-3.5 h-3.5 text-[#C9A86A]" />
           Digital Dining Menu
         </div>
-        <h1 className="font-serif text-4xl sm:text-5xl font-normal gold-gradient-text">
+        <h1 className="font-display text-4xl sm:text-5xl gold-gradient-text relative inline-block">
           Explore Our Culinary Creations
+          <StickerBadge text="Full Menu" rotate={-7} className="absolute -top-5 -right-4 sm:-right-14 hidden sm:inline-flex" />
         </h1>
         <p className="text-xs text-[#F8F4EC]/80">
           Handcrafted biryanis, tandoori kebabs, authentic Indo-Chinese, and fresh fruit smoothies.

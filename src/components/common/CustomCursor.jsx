@@ -1,8 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useMotionValue, useSpring } from 'framer-motion';
 
 export const CustomCursor = () => {
-  const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
   const [cursorText, setCursorText] = useState('');
   const [isHovered, setIsHovered] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
@@ -17,17 +16,23 @@ export const CustomCursor = () => {
     Array.from({ length: numNodes }, () => ({ x: -100, y: -100 }))
   );
 
-  // Smooth positions array state rendered at 60fps
-  const [renderPoints, setRenderPoints] = useState(
-    Array.from({ length: numNodes }, () => ({ x: -100, y: -100 }))
-  );
+  // DOM refs for direct transform updates (bypasses React re-render for 60fps motion)
+  const nodeRefs = useRef([]);
+  const pathRef = useRef(null);
+
+  // Ring follows the real cursor 1:1 via motion values (no React re-render per mousemove)
+  const ringX = useMotionValue(-100);
+  const ringY = useMotionValue(-100);
+  const ringSpringX = useSpring(ringX, { stiffness: 500, damping: 30, mass: 0.2 });
+  const ringSpringY = useSpring(ringY, { stiffness: 500, damping: 30, mass: 0.2 });
 
   useEffect(() => {
     const handleMouseMove = (e) => {
       const x = e.clientX;
       const y = e.clientY;
       targetPosRef.current = { x, y };
-      setMousePos({ x, y });
+      ringX.set(x - (cursorText ? 44 : 28));
+      ringY.set(y - (cursorText ? 44 : 28));
       setIsMoving(true);
 
       if (movementTimerRef.current) {
@@ -64,13 +69,37 @@ export const CustomCursor = () => {
       window.removeEventListener('mousemove', handleMouseMove);
       if (movementTimerRef.current) clearTimeout(movementTimerRef.current);
     };
-  }, []);
+  }, [cursorText, ringX, ringY]);
 
-  // Buttery Smooth High-Precision Physics Loop
+  // Re-center the ring instantly whenever its size changes (label appears/disappears)
+  useEffect(() => {
+    const { x, y } = targetPosRef.current;
+    ringX.set(x - (cursorText ? 44 : 28));
+    ringY.set(y - (cursorText ? 44 : 28));
+  }, [cursorText, ringX, ringY]);
+
+  // Buttery Smooth High-Precision Physics Loop — mutates the DOM directly, no setState per frame
   useEffect(() => {
     let animationFrameId;
-    // Fast responsive lerp factors (snappy lead tracking & quick tail follow)
-    const lerpFactors = [0.65, 0.52, 0.42, 0.35, 0.28, 0.22];
+    // Lead node tracks the real pointer almost instantly; trail eases behind it
+    const lerpFactors = [0.9, 0.55, 0.42, 0.34, 0.27, 0.21];
+
+    const generateSmoothPath = (pts) => {
+      if (!pts || pts.length < 2) return '';
+      if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
+
+      let path = `M ${pts[0].x} ${pts[0].y}`;
+      for (let i = 0; i < pts.length - 1; i++) {
+        const p1 = pts[i];
+        const p2 = pts[i + 1];
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2;
+        path += ` Q ${p1.x} ${p1.y}, ${midX} ${midY}`;
+      }
+      const last = pts[pts.length - 1];
+      path += ` L ${last.x} ${last.y}`;
+      return path;
+    };
 
     const updatePhysics = () => {
       const points = positionsRef.current;
@@ -84,31 +113,24 @@ export const CustomCursor = () => {
         points[i].y += (points[i - 1].y - points[i].y) * lerpFactors[i];
       }
 
-      setRenderPoints([...points]);
+      for (let i = 0; i < numNodes; i++) {
+        const el = nodeRefs.current[i];
+        if (!el) continue;
+        const scale = isHovered ? (i === 0 ? 1.15 : 0.85) : 1;
+        el.style.transform = `translate3d(${points[i].x - UNIFORM_SIZE / 2}px, ${points[i].y - UNIFORM_SIZE / 2}px, 0px) scale(${scale})`;
+      }
+
+      if (pathRef.current) {
+        const activePoints = isMoving ? points : points.slice(0, 1);
+        pathRef.current.setAttribute('d', generateSmoothPath(activePoints));
+      }
+
       animationFrameId = requestAnimationFrame(updatePhysics);
     };
 
     animationFrameId = requestAnimationFrame(updatePhysics);
     return () => cancelAnimationFrame(animationFrameId);
-  }, []);
-
-  // Generate Smooth Quadratic Bezier Curved SVG Path String
-  const generateSmoothPath = (pts) => {
-    if (!pts || pts.length < 2) return '';
-    if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
-
-    let path = `M ${pts[0].x} ${pts[0].y}`;
-    for (let i = 0; i < pts.length - 1; i++) {
-      const p1 = pts[i];
-      const p2 = pts[i + 1];
-      const midX = (p1.x + p2.x) / 2;
-      const midY = (p1.y + p2.y) / 2;
-      path += ` Q ${p1.x} ${p1.y}, ${midX} ${midY}`;
-    }
-    const last = pts[pts.length - 1];
-    path += ` L ${last.x} ${last.y}`;
-    return path;
-  };
+  }, [isHovered, isMoving]);
 
   const cursorNodes = [
     { id: 0, src: '/images/cursor main.jpg', alt: 'Cursor Main Avatar' },
@@ -119,12 +141,9 @@ export const CustomCursor = () => {
     { id: 5, src: '/images/cursor image 5.jpg', alt: 'Cursor Image 5' },
   ];
 
-  const activePoints = isMoving ? renderPoints : renderPoints.slice(0, 1);
-  const smoothCurveD = generateSmoothPath(activePoints);
-
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] hidden lg:block overflow-hidden">
-      
+
       {/* 1. SILKY CURVED CONNECTING GLOWING RIBBON STRING */}
       <svg className="fixed inset-0 w-full h-full pointer-events-none z-[9997]">
         <defs>
@@ -134,52 +153,46 @@ export const CustomCursor = () => {
             <stop offset="100%" stopColor="#C9A86A" stopOpacity="0.35" />
           </linearGradient>
         </defs>
-        {isMoving && (
-          <path
-            d={smoothCurveD}
-            fill="none"
-            stroke="url(#goldStringGradient)"
-            strokeWidth="2.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="transition-opacity duration-300 opacity-95 drop-shadow-[0_0_8px_#C9A86A]"
-          />
-        )}
+        <path
+          ref={pathRef}
+          d=""
+          fill="none"
+          stroke="url(#goldStringGradient)"
+          strokeWidth="2.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="opacity-95 drop-shadow-[0_0_8px_#C9A86A]"
+          style={{ display: isMoving ? 'inline' : 'none' }}
+        />
       </svg>
 
       {/* 2. HIGH-DEFINITION CRISP CURSOR AVATAR NODES (Positioned Above Ring Backdrop) */}
-      {cursorNodes.map((node, index) => {
-        if (!isMoving && index > 0) return null;
-
-        const pos = renderPoints[index] || { x: -100, y: -100 };
-
-        return (
-          <div
-            key={node.id}
-            className="fixed top-0 left-0 rounded-full border-2 border-[#C9A86A] overflow-hidden pointer-events-none bg-[#071310] shadow-[0_0_18px_rgba(201,168,106,0.9)] flex items-center justify-center transition-opacity duration-300 z-[10005]"
-            style={{
-              width: UNIFORM_SIZE,
-              height: UNIFORM_SIZE,
-              transform: `translate3d(${pos.x - UNIFORM_SIZE / 2}px, ${pos.y - UNIFORM_SIZE / 2}px, 0px) scale(${isHovered ? (index === 0 ? 1.15 : 0.85) : 1})`,
-              opacity: !isMoving && index === 0 ? 1 : 0.98 - index * 0.06
-            }}
-          >
-            <img
-              src={node.src}
-              alt={node.alt}
-              className="w-full h-full object-cover rounded-full filter brightness-105 contrast-[1.15] saturate-[1.05]"
-              style={{ imageRendering: 'crisp-edges' }}
-            />
-          </div>
-        );
-      })}
+      {cursorNodes.map((node, index) => (
+        <div
+          key={node.id}
+          ref={(el) => (nodeRefs.current[index] = el)}
+          className="fixed top-0 left-0 rounded-full border-2 border-[#C9A86A] overflow-hidden pointer-events-none bg-[#071310] shadow-[0_0_18px_rgba(201,168,106,0.9)] flex items-center justify-center z-[10005]"
+          style={{
+            width: UNIFORM_SIZE,
+            height: UNIFORM_SIZE,
+            opacity: index === 0 ? 1 : (isMoving ? 0.98 - index * 0.06 : 0),
+            transform: `translate3d(-100px, -100px, 0px)`,
+          }}
+        >
+          <img
+            src={node.src}
+            alt={node.alt}
+            className="w-full h-full object-cover rounded-full filter brightness-105 contrast-[1.15] saturate-[1.05]"
+            style={{ imageRendering: 'crisp-edges' }}
+          />
+        </div>
+      ))}
 
       {/* 3. OUTER GLOWING ORBIT RING & HOVER BADGE */}
       <motion.div
         className="fixed top-0 left-0 rounded-full border border-[#C9A86A]/80 pointer-events-none flex items-center justify-center shadow-[0_0_25px_rgba(201,168,106,0.5)] z-[9998]"
+        style={{ x: ringSpringX, y: ringSpringY }}
         animate={{
-          x: mousePos.x - (cursorText ? 44 : 28),
-          y: mousePos.y - (cursorText ? 44 : 28),
           width: cursorText ? 88 : 56,
           height: cursorText ? 88 : 56,
           borderColor: isHovered ? '#C9A86A' : 'rgba(201,168,106,0.7)',

@@ -3,6 +3,7 @@ import { Star, MessageSquare, Plus } from 'lucide-react';
 import { RatingOverview } from '../components/reviews/RatingOverview';
 import { ReviewCard } from '../components/reviews/ReviewCard';
 import { reviewsList } from '../data/reviewsData';
+import { StickerBadge } from '../components/common/StickerBadge';
 
 export const ReviewsPage = () => {
   const [filterRating, setFilterRating] = useState('all');
@@ -22,8 +23,9 @@ export const ReviewsPage = () => {
           <MessageSquare className="w-3.5 h-3.5 text-[#C9A86A]" />
           Verified Google Reviews
         </div>
-        <h1 className="font-serif text-4xl sm:text-5xl font-normal gold-gradient-text">
+        <h1 className="font-display text-4xl sm:text-5xl gold-gradient-text relative inline-block">
           What Our Guests Say
+          <StickerBadge text="Verified" rotate={7} className="absolute -top-5 -right-4 sm:-right-14 hidden sm:inline-flex" />
         </h1>
         <p className="text-xs text-[#F8F4EC]/80">
           Real feedback from thousands of satisfied families, food bloggers, and local diners in Tirunelveli.

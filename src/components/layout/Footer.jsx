@@ -1,12 +1,19 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Utensils, MapPin, Phone, Mail, Clock, Navigation, Star, Globe } from 'lucide-react';
 import { restaurantData } from '../../data/restaurantData';
+import { FooterIngredients } from './FooterIngredients';
+import { LogoSticker } from '../common/LogoSticker';
 
 export const Footer = ({ setActiveTab, openReservationModal }) => {
+  const footerRef = useRef(null);
+
   return (
-    <footer className="bg-[#050907] border-t border-amber-500/20 text-slate-300 pt-8 pb-8 relative overflow-hidden">
+    <footer ref={footerRef} className="bg-[#050907] border-t border-amber-500/20 text-slate-300 pt-8 pb-44 sm:pb-64 relative overflow-hidden">
       {/* Glow decorative backdrop */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-900/10 rounded-full blur-3xl pointer-events-none" />
+
+      {/* Closing Brand Signature Seal */}
+      <LogoSticker rotate={-7} className="absolute top-4 right-4 sm:right-10 z-20 hidden sm:block" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
@@ -58,7 +65,7 @@ export const Footer = ({ setActiveTab, openReservationModal }) => {
 
           {/* Quick Links */}
           <div className="space-y-4">
-            <h4 className="font-serif text-[#C9A86A] text-sm font-semibold tracking-[0.15em] uppercase border-b border-[#C9A86A]/20 pb-2">
+            <h4 className="font-display text-[#C9A86A] text-sm tracking-[0.1em] uppercase border-b border-[#C9A86A]/20 pb-2">
               Explore D'PARKZ
             </h4>
             <ul className="space-y-2.5 text-xs">
@@ -97,7 +104,7 @@ export const Footer = ({ setActiveTab, openReservationModal }) => {
 
           {/* Working Hours */}
           <div className="space-y-4">
-            <h4 className="font-serif text-[#C9A86A] text-sm font-semibold tracking-[0.15em] uppercase border-b border-[#C9A86A]/20 pb-2">
+            <h4 className="font-display text-[#C9A86A] text-sm tracking-[0.1em] uppercase border-b border-[#C9A86A]/20 pb-2">
               Opening Hours
             </h4>
             <div className="space-y-3 text-xs">
@@ -120,7 +127,7 @@ export const Footer = ({ setActiveTab, openReservationModal }) => {
 
           {/* Contact & Directions */}
           <div className="space-y-4">
-            <h4 className="font-serif text-[#C9A86A] text-sm font-semibold tracking-[0.15em] uppercase border-b border-[#C9A86A]/20 pb-2">
+            <h4 className="font-display text-[#C9A86A] text-sm tracking-[0.1em] uppercase border-b border-[#C9A86A]/20 pb-2">
               Visit Us
             </h4>
             <div className="space-y-3 text-xs">
@@ -173,6 +180,9 @@ export const Footer = ({ setActiveTab, openReservationModal }) => {
           </p>
         </div>
       </div>
+
+      {/* Mouse-Reactive Garden Ingredients */}
+      <FooterIngredients containerRef={footerRef} />
     </footer>
   );
 };

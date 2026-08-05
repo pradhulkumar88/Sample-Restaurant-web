@@ -6,6 +6,7 @@ import { FloatingActions } from './components/layout/FloatingActions';
 import { CustomCursor } from './components/common/CustomCursor';
 import { GoldParticles } from './components/common/GoldParticles';
 import { AnimatedBackground } from './components/common/AnimatedBackground';
+import { Preloader } from './components/common/Preloader';
 
 import { HomePage } from './pages/HomePage';
 import { MenuPage } from './pages/MenuPage';
@@ -25,6 +26,13 @@ import { X, Calendar } from 'lucide-react';
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState('home');
+  // Plays on every full page load/refresh (the app only mounts once per
+  // browser load, so this never replays on internal tab-switch navigation).
+  const [showPreloader, setShowPreloader] = useState(true);
+
+  const handlePreloaderDone = () => {
+    setShowPreloader(false);
+  };
 
   // Modals state
   const [isReservationModalOpen, setIsReservationModalOpen] = useState(false);
@@ -79,6 +87,9 @@ function AppContent() {
 
   return (
     <div className="min-h-screen bg-[#071310] text-[#F8F4EC] flex flex-col justify-start selection:bg-[#C9A86A] selection:text-black relative overflow-x-hidden">
+      {/* Branded Intro Loading Sequence */}
+      {showPreloader && <Preloader onDone={handlePreloaderDone} />}
+
       {/* Interactive Luxury Gold Cursor Ring */}
       <CustomCursor />
 
