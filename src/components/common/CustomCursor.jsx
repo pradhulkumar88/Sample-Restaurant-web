@@ -8,17 +8,17 @@ export const CustomCursor = () => {
   const [isMoving, setIsMoving] = useState(false);
   const movementTimerRef = useRef(null);
 
-  // 6 Equal-Sized Cursor Nodes (36px uniform size matching user image)
+  // 6 Equal-Sized Uniform Avatars (36px diameter matching user screenshot)
   const UNIFORM_SIZE = 36;
   const numNodes = 6;
 
-  // Realtime positions array for all 6 nodes
-  const [positions, setPositions] = useState(
+  const targetPosRef = useRef({ x: -100, y: -100 });
+  const positionsRef = useRef(
     Array.from({ length: numNodes }, () => ({ x: -100, y: -100 }))
   );
 
-  const targetPosRef = useRef({ x: -100, y: -100 });
-  const positionsRef = useRef(
+  // Smooth positions array state rendered at 60fps
+  const [renderPoints, setRenderPoints] = useState(
     Array.from({ length: numNodes }, () => ({ x: -100, y: -100 }))
   );
 
@@ -36,7 +36,7 @@ export const CustomCursor = () => {
 
       movementTimerRef.current = setTimeout(() => {
         setIsMoving(false);
-      }, 400);
+      }, 450);
 
       const target = e.target;
       if (target && typeof target.closest === 'function') {
@@ -66,34 +66,52 @@ export const CustomCursor = () => {
     };
   }, []);
 
-  // Smooth 60fps requestAnimationFrame lerp loop to track coordinates for nodes & string path
+  // Buttery Smooth High-Precision Physics Loop (Calibrated Lerp Friction)
   useEffect(() => {
     let animationFrameId;
 
-    // Lerp friction factors for train chain physics
-    const lerpFactors = [0.45, 0.32, 0.24, 0.18, 0.14, 0.10];
+    // Fluid spring lerp factors for silky liquid motion
+    const lerpFactors = [0.38, 0.25, 0.18, 0.13, 0.09, 0.065];
 
     const updatePhysics = () => {
-      const currentPoints = positionsRef.current;
+      const points = positionsRef.current;
       const target = targetPosRef.current;
 
-      // Node 0 tracks mouse target
-      currentPoints[0].x += (target.x - currentPoints[0].x) * lerpFactors[0];
-      currentPoints[0].y += (target.y - currentPoints[0].y) * lerpFactors[0];
+      // Lead Node 0 follows target with smooth spring lerp
+      points[0].x += (target.x - points[0].x) * lerpFactors[0];
+      points[0].y += (target.y - points[0].y) * lerpFactors[0];
 
-      // Nodes 1 to 5 track previous node in sequence
+      // Trailing Nodes 1-5 follow previous node smoothly
       for (let i = 1; i < numNodes; i++) {
-        currentPoints[i].x += (currentPoints[i - 1].x - currentPoints[i].x) * lerpFactors[i];
-        currentPoints[i].y += (currentPoints[i - 1].y - currentPoints[i].y) * lerpFactors[i];
+        points[i].x += (points[i - 1].x - points[i].x) * lerpFactors[i];
+        points[i].y += (points[i - 1].y - points[i].y) * lerpFactors[i];
       }
 
-      setPositions([...currentPoints]);
+      setRenderPoints([...points]);
       animationFrameId = requestAnimationFrame(updatePhysics);
     };
 
     animationFrameId = requestAnimationFrame(updatePhysics);
     return () => cancelAnimationFrame(animationFrameId);
   }, []);
+
+  // Generate Smooth Quadratic Bezier Curved SVG Path String
+  const generateSmoothPath = (pts) => {
+    if (!pts || pts.length < 2) return '';
+    if (pts.length === 2) return `M ${pts[0].x} ${pts[0].y} L ${pts[1].x} ${pts[1].y}`;
+
+    let path = `M ${pts[0].x} ${pts[0].y}`;
+    for (let i = 0; i < pts.length - 1; i++) {
+      const p1 = pts[i];
+      const p2 = pts[i + 1];
+      const midX = (p1.x + p2.x) / 2;
+      const midY = (p1.y + p2.y) / 2;
+      path += ` Q ${p1.x} ${p1.y}, ${midX} ${midY}`;
+    }
+    const last = pts[pts.length - 1];
+    path += ` L ${last.x} ${last.y}`;
+    return path;
+  };
 
   const cursorNodes = [
     { id: 0, src: '/images/cursor main.jpg', alt: 'Cursor Main Avatar' },
@@ -104,48 +122,50 @@ export const CustomCursor = () => {
     { id: 5, src: '/images/cursor image 5.jpg', alt: 'Cursor Image 5' },
   ];
 
-  // Construct SVG Path String connecting all active node centers
-  const activeNodesCount = isMoving ? numNodes : 1;
-  const pathD = positions
-    .slice(0, activeNodesCount)
-    .reduce((acc, point, idx) => {
-      return idx === 0 ? `M ${point.x} ${point.y}` : `${acc} L ${point.x} ${point.y}`;
-    }, '');
+  const activePoints = isMoving ? renderPoints : renderPoints.slice(0, 1);
+  const smoothCurveD = generateSmoothPath(activePoints);
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] hidden lg:block overflow-hidden">
       
-      {/* 1. GLOWING CONNECTING STRING LINE (Matches User Image) */}
-      {isMoving && (
-        <svg className="fixed inset-0 w-full h-full pointer-events-none z-[9997]">
+      {/* 1. SILKY CURVED CONNECTING GLOWING RIBBON STRING */}
+      <svg className="fixed inset-0 w-full h-full pointer-events-none z-[9997]">
+        <defs>
+          <linearGradient id="goldStringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#F8F4EC" stopOpacity="0.9" />
+            <stop offset="50%" stopColor="#C9A86A" stopOpacity="0.8" />
+            <stop offset="100%" stopColor="#C9A86A" stopOpacity="0.3" />
+          </linearGradient>
+        </defs>
+        {isMoving && (
           <path
-            d={pathD}
+            d={smoothCurveD}
             fill="none"
-            stroke="#C9A86A"
+            stroke="url(#goldStringGradient)"
             strokeWidth="2.5"
             strokeLinecap="round"
             strokeLinejoin="round"
-            className="opacity-80 drop-shadow-[0_0_8px_#C9A86A]"
+            className="transition-opacity duration-300 opacity-90 drop-shadow-[0_0_10px_#C9A86A]"
           />
-        </svg>
-      )}
+        )}
+      </svg>
 
-      {/* 2. EQUAL-SIZED UNIFORM CURSOR NODES CONNECTED BY STRING */}
+      {/* 2. EQUAL-SIZED UNIFORM CURSOR AVATAR NODES */}
       {cursorNodes.map((node, index) => {
         if (!isMoving && index > 0) return null;
 
-        const pos = positions[index] || { x: -100, y: -100 };
+        const pos = renderPoints[index] || { x: -100, y: -100 };
 
         return (
           <div
             key={node.id}
-            className="fixed top-0 left-0 rounded-full border-2 border-[#C9A86A] overflow-hidden pointer-events-none bg-[#071310] shadow-[0_0_14px_rgba(201,168,106,0.8)] flex items-center justify-center transition-transform duration-200"
+            className="fixed top-0 left-0 rounded-full border-2 border-[#C9A86A] overflow-hidden pointer-events-none bg-[#071310] shadow-[0_0_16px_rgba(201,168,106,0.85)] flex items-center justify-center transition-opacity duration-300"
             style={{
               width: UNIFORM_SIZE,
               height: UNIFORM_SIZE,
               transform: `translate3d(${pos.x - UNIFORM_SIZE / 2}px, ${pos.y - UNIFORM_SIZE / 2}px, 0px) scale(${isHovered ? (index === 0 ? 1.2 : 0.85) : 1})`,
               zIndex: 9999 - index,
-              opacity: !isMoving && index === 0 ? 1 : 0.95 - index * 0.05
+              opacity: !isMoving && index === 0 ? 1 : 0.95 - index * 0.08
             }}
           >
             <img
