@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Flame, Sparkles, Award, Utensils, CheckCircle2, ChevronRight } from 'lucide-react';
+import { Flame, Sparkles, Award, Utensils, CheckCircle2, ChevronRight, ArrowUpRight } from 'lucide-react';
 import { StaggerText } from '../common/StaggerText';
 
 export const SceneDumCraft = () => {
@@ -21,7 +21,7 @@ export const SceneDumCraft = () => {
       title: 'Acacia Wood Dum',
       subtitle: 'Sealed Clay Pot Cooking',
       image: 'https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=1000&auto=format&fit=crop',
-      aroma: 'Rich Smoky acacia Wood',
+      aroma: 'Rich Smoky Acacia Wood',
       secret: 'Heavy clay degs are sealed with wet wheat dough and placed over glowing acacia logs.',
       technique: 'Slow-steamed for exactly 180 minutes under low heat coals.'
     },
@@ -48,54 +48,54 @@ export const SceneDumCraft = () => {
   const currentPillar = pillars[activePillar];
 
   return (
-    <section className="py-10 sm:py-14 overflow-hidden px-4 sm:px-8 max-w-7xl mx-auto space-y-12">
-      {/* Chapter Title */}
-      <div className="space-y-4 max-w-3xl">
+    <section className="py-12 sm:py-16 overflow-hidden px-4 sm:px-8 max-w-7xl mx-auto space-y-10 relative z-10">
+      {/* Chapter Title Stage */}
+      <div className="space-y-3 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-[11px] font-medium uppercase tracking-[0.25em]">
           <Flame className="w-3.5 h-3.5 text-[#C9A86A]" />
           Scene II • Wood-Fired Culinary Craft
         </div>
-        <h2 className="font-serif text-5xl sm:text-7xl lg:text-8xl font-normal text-[#F8F4EC] leading-[1.05] tracking-tight">
-          <StaggerText text="The Art of Slow Dum Preparation" />
+        <h2 className="font-serif text-4xl sm:text-6xl lg:text-7xl font-normal text-[#F8F4EC] leading-tight tracking-tight">
+          The Art of Slow Dum Preparation
         </h2>
-        <p className="text-sm sm:text-base text-[#F8F4EC]/80 font-light leading-relaxed">
+        <p className="text-xs sm:text-sm text-[#F8F4EC]/80 font-light leading-relaxed">
           We preserve ancestral cooking techniques. Every pot of biryani is sealed with dough and slow-steamed to lock in natural juices, aroma, and tenderness.
         </p>
       </div>
 
-      {/* Asymmetrical Composition with Interactive Hotspot Stage */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+      {/* Asymmetrical Composition Stage */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-stretch">
 
-        {/* Left Column: High-Fashion Photography Mask + Dynamic Story overlay (6 Cols) */}
-        <div className="lg:col-span-6 relative" data-cursor-text="CRAFT">
+        {/* Left Column: High-Fashion Photography Mask (6 Cols) */}
+        <div className="lg:col-span-6 relative flex flex-col" data-cursor-text="CRAFT">
           <AnimatePresence mode="wait">
             <motion.div
               key={currentPillar.num}
-              initial={{ opacity: 0, scale: 0.96 }}
+              initial={{ opacity: 0, scale: 0.97 }}
               animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.96 }}
-              transition={{ duration: 0.5 }}
-              className="relative rounded-3xl overflow-hidden border border-[#C9A86A]/40 shadow-2xl h-[480px] group [clip-path:polygon(0_0,100%_4%,96%_100%,0_96%)]"
+              exit={{ opacity: 0, scale: 0.97 }}
+              transition={{ duration: 0.4 }}
+              className="relative rounded-3xl overflow-hidden border border-[#C9A86A]/40 shadow-2xl h-[400px] sm:h-[440px] w-full flex-1 group [clip-path:polygon(0_0,100%_3%,97%_100%,0_97%)]"
             >
               <img
                 src={currentPillar.image}
                 alt={currentPillar.title}
-                className="w-full h-full object-cover filter contrast-[1.1] brightness-[0.85] group-hover:scale-105 transition-transform duration-700"
+                className="w-full h-full object-cover filter contrast-[1.08] brightness-[0.85] group-hover:scale-105 transition-transform duration-700"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#071310] via-[#071310]/30 to-transparent" />
 
               {/* Dynamic Aroma Badge Overlay */}
-              <div className="absolute top-6 left-6 z-10 px-4 py-1.5 rounded-full bg-[#071310]/85 border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-semibold backdrop-blur-md flex items-center gap-2">
+              <div className="absolute top-5 left-5 z-10 px-3.5 py-1.5 rounded-full bg-[#071310]/85 border border-[#C9A86A]/40 text-[#C9A86A] text-[11px] font-semibold backdrop-blur-md flex items-center gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#C9A86A]" />
                 {currentPillar.aroma}
               </div>
 
               {/* Bottom Craft Card Overlay */}
-              <div className="absolute bottom-6 left-6 right-6 p-6 rounded-2xl bg-[#071310]/85 border border-[#C9A86A]/30 backdrop-blur-md space-y-2">
+              <div className="absolute bottom-5 left-5 right-5 p-5 rounded-2xl bg-[#071310]/90 border border-[#C9A86A]/30 backdrop-blur-md space-y-1.5">
                 <span className="text-[10px] uppercase tracking-[0.25em] text-[#C9A86A] font-bold block">
                   Pillar {currentPillar.num} • {currentPillar.subtitle}
                 </span>
-                <h3 className="font-serif text-2xl sm:text-3xl font-normal text-[#F8F4EC]">
+                <h3 className="font-serif text-2xl font-normal text-[#F8F4EC]">
                   {currentPillar.title}
                 </h3>
                 <p className="text-xs text-[#F8F4EC]/80 font-light leading-relaxed">
@@ -106,44 +106,52 @@ export const SceneDumCraft = () => {
           </AnimatePresence>
         </div>
 
-        {/* Right Column: Interactive 4 Pillars List (6 Cols) */}
-        <div className="lg:col-span-6 space-y-4">
+        {/* Right Column: 2x2 Grid of 4 Pillars (6 Cols) */}
+        <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
           {pillars.map((p, idx) => {
             const isSelected = activePillar === idx;
 
             return (
-              <div
+              <motion.div
                 key={p.num}
+                whileHover={{ y: -4 }}
+                transition={{ duration: 0.2 }}
                 onClick={() => setActivePillar(idx)}
-                className={`p-6 rounded-2xl cursor-pointer transition-all duration-300 border ${
+                className={`p-5 rounded-2xl cursor-pointer transition-all duration-300 border flex flex-col justify-between ${
                   isSelected
-                    ? 'bg-[#102A22] border-[#C9A86A] shadow-xl shadow-[#C9A86A]/10 scale-[1.02]'
-                    : 'bg-[#102A22]/40 border-white/10 hover:border-[#C9A86A]/30 hover:bg-[#102A22]/60'
+                    ? 'bg-[#102A22] border-[#C9A86A] shadow-xl shadow-[#C9A86A]/10'
+                    : 'bg-[#102A22]/40 border-white/10 hover:border-[#C9A86A]/40 hover:bg-[#102A22]/60'
                 }`}
               >
-                <div className="flex items-start justify-between">
-                  <div className="space-y-1">
-                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#C9A86A] font-bold block">
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-[0.25em] text-[#C9A86A] font-bold">
                       Pillar {p.num}
                     </span>
-                    <h4 className={`font-serif text-xl sm:text-2xl font-semibold transition-colors ${
-                      isSelected ? 'gold-gradient-text' : 'text-[#F8F4EC]'
+                    <span className={`w-7 h-7 rounded-full border flex items-center justify-center transition-colors ${
+                      isSelected ? 'bg-[#C9A86A] text-[#071310] border-[#C9A86A]' : 'border-white/10 text-white/40'
                     }`}>
-                      {p.title}
-                    </h4>
+                      <ChevronRight className="w-3.5 h-3.5" />
+                    </span>
                   </div>
 
-                  <span className={`w-8 h-8 rounded-full border flex items-center justify-center transition-colors ${
-                    isSelected ? 'bg-[#C9A86A] text-[#071310] border-[#C9A86A]' : 'border-white/10 text-white/40'
+                  <h4 className={`font-serif text-lg font-semibold transition-colors ${
+                    isSelected ? 'gold-gradient-text' : 'text-[#F8F4EC]'
                   }`}>
-                    <ChevronRight className="w-4 h-4" />
-                  </span>
+                    {p.title}
+                  </h4>
+
+                  <p className="text-[11px] text-[#F8F4EC]/75 leading-relaxed font-light">
+                    {p.technique}
+                  </p>
                 </div>
 
-                <p className="text-xs text-[#F8F4EC]/75 leading-relaxed mt-2 font-light">
-                  {p.technique}
-                </p>
-              </div>
+                {isSelected && (
+                  <span className="text-[9px] uppercase tracking-widest text-[#C9A86A] font-bold block pt-2">
+                    • Active View
+                  </span>
+                )}
+              </motion.div>
             );
           })}
         </div>
