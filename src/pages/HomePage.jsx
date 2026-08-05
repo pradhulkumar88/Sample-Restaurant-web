@@ -6,6 +6,7 @@ import { SceneSanctuary } from '../components/home/SceneSanctuary';
 import { SceneDumCraft } from '../components/home/SceneDumCraft';
 import { CulinaryHorizontalShowcase } from '../components/home/CulinaryHorizontalShowcase';
 import { DiningExperienceSection } from '../components/home/DiningExperienceSection';
+import { DeveloperFavoriteSection } from '../components/home/DeveloperFavoriteSection';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
 import { SceneLoungeBooking } from '../components/home/SceneLoungeBooking';
 import { FaqSection } from '../components/home/FaqSection';
@@ -104,6 +105,9 @@ export const HomePage = ({
 
         {/* SCENE III: CULINARY HORIZONTAL SCROLL ADVERTISING EXHIBITION */}
         <CulinaryHorizontalShowcase />
+
+        {/* DEVELOPER'S FAVORITE SECTION */}
+        <DeveloperFavoriteSection />
 
         {/* OVERSIZED MOVING TEXT MARQUEE */}
         <TextMarquee text="WOOD-FIRED DUM CRAFT • PURE FARM GHEE • CHETTINAD MASALA • CANDLELIT NIGHTS •" speed={30} />
