@@ -19,7 +19,7 @@ export const HomePage = ({
 }) => {
   return (
     <SmoothScroll>
-      <div className="space-y-12 sm:space-y-16 pb-16">
+      <div className="space-y-8 sm:space-y-10 pb-4">
         {/* 1. HERO SECTION (UNTOUCHED - KEPT EXACTLY AS IT IS) */}
         <section className="relative min-h-[94vh] flex items-center justify-center pt-32 pb-20 overflow-hidden px-4">
           <div className="absolute inset-0 z-0 overflow-hidden">
@@ -112,7 +112,7 @@ export const HomePage = ({
         <DiningExperienceSection />
 
         {/* SCENE V: VISUAL EXHIBITION */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8 space-y-10">
+        <section className="max-w-7xl mx-auto px-4 sm:px-8 space-y-6 relative z-10">
           <div className="flex flex-col md:flex-row items-start md:items-end justify-between gap-4 border-b border-[#C9A86A]/20 pb-6">
             <div className="space-y-2">
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.2em]">

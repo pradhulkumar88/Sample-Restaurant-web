@@ -4,7 +4,7 @@ import { restaurantData } from '../../data/restaurantData';
 
 export const Footer = ({ setActiveTab, openReservationModal }) => {
   return (
-    <footer className="bg-[#050907] border-t border-amber-500/20 text-slate-300 pt-16 pb-8 relative overflow-hidden">
+    <footer className="bg-[#050907] border-t border-amber-500/20 text-slate-300 pt-8 pb-8 relative overflow-hidden">
       {/* Glow decorative backdrop */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-emerald-900/10 rounded-full blur-3xl pointer-events-none" />
 

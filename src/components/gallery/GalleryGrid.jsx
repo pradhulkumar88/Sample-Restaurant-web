@@ -25,7 +25,7 @@ export const GalleryGrid = () => {
   };
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6 relative z-10">
       {/* Category Navigation Pills */}
       <div className="flex items-center justify-center gap-2 flex-wrap">
         {galleryCategories.map((cat) => (
