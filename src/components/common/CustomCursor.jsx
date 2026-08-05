@@ -69,7 +69,8 @@ export const CustomCursor = () => {
   // Buttery Smooth High-Precision Physics Loop
   useEffect(() => {
     let animationFrameId;
-    const lerpFactors = [0.40, 0.26, 0.19, 0.14, 0.10, 0.07];
+    // Fast responsive lerp factors (snappy lead tracking & quick tail follow)
+    const lerpFactors = [0.65, 0.52, 0.42, 0.35, 0.28, 0.22];
 
     const updatePhysics = () => {
       const points = positionsRef.current;
