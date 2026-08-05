@@ -35,60 +35,106 @@ export const CustomCursor = () => {
     return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
-  // Train configuration: 6 trailing spheres with staggered physics
-  const trainSpheres = [
-    { size: 10, opacity: 0.9, damping: 20, stiffness: 320, mass: 0.1, glow: 'shadow-[0_0_12px_#C9A86A]' },
-    { size: 8, opacity: 0.75, damping: 24, stiffness: 270, mass: 0.2, glow: 'shadow-[0_0_10px_#C9A86A]' },
-    { size: 6.5, opacity: 0.6, damping: 28, stiffness: 220, mass: 0.35, glow: 'shadow-[0_0_8px_rgba(201,168,106,0.8)]' },
-    { size: 5, opacity: 0.45, damping: 32, stiffness: 180, mass: 0.5, glow: 'shadow-[0_0_6px_rgba(201,168,106,0.6)]' },
-    { size: 4, opacity: 0.3, damping: 36, stiffness: 140, mass: 0.7, glow: 'shadow-[0_0_5px_rgba(201,168,106,0.4)]' },
-    { size: 3, opacity: 0.18, damping: 40, stiffness: 100, mass: 0.9, glow: 'shadow-[0_0_4px_rgba(201,168,106,0.3)]' },
+  // 5 Custom User Images forming the cursor train in sequential order
+  const cursorImages = [
+    {
+      src: '/images/cursor image 1.jpg',
+      size: 40,
+      opacity: 1.0,
+      border: 'border-2 border-[#C9A86A] shadow-[0_0_15px_#C9A86A]',
+      stiffness: 350,
+      damping: 22,
+      mass: 0.1
+    },
+    {
+      src: '/images/cursor image 2.jpg',
+      size: 34,
+      opacity: 0.9,
+      border: 'border-2 border-[#C9A86A]/85 shadow-[0_0_12px_rgba(201,168,106,0.8)]',
+      stiffness: 280,
+      damping: 25,
+      mass: 0.22
+    },
+    {
+      src: '/images/cursor image 3.avif',
+      size: 28,
+      opacity: 0.8,
+      border: 'border border-[#C9A86A]/75 shadow-[0_0_10px_rgba(201,168,106,0.6)]',
+      stiffness: 220,
+      damping: 28,
+      mass: 0.38
+    },
+    {
+      src: '/images/cursor image 4.jpg',
+      size: 24,
+      opacity: 0.7,
+      border: 'border border-[#C9A86A]/65 shadow-[0_0_8px_rgba(201,168,106,0.5)]',
+      stiffness: 170,
+      damping: 32,
+      mass: 0.55
+    },
+    {
+      src: '/images/cursor image 5.jpg',
+      size: 20,
+      opacity: 0.55,
+      border: 'border border-[#C9A86A]/50 shadow-[0_0_6px_rgba(201,168,106,0.4)]',
+      stiffness: 120,
+      damping: 36,
+      mass: 0.75
+    }
   ];
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] hidden lg:block overflow-hidden">
-      
-      {/* 1. TRAIN OF FOLLOWING ROUND SPHERES */}
-      {!cursorText && trainSpheres.map((sphere, index) => (
+
+      {/* 1. TRAIN OF 5 SEQUENTIAL CURSOR IMAGES */}
+      {cursorImages.map((imgItem, index) => (
         <motion.div
           key={index}
-          className={`fixed top-0 left-0 rounded-full bg-[#C9A86A] pointer-events-none ${sphere.glow}`}
+          className={`fixed top-0 left-0 rounded-full overflow-hidden pointer-events-none bg-[#071310] ${imgItem.border}`}
           style={{
-            width: sphere.size,
-            height: sphere.size,
-            opacity: sphere.opacity,
+            width: imgItem.size,
+            height: imgItem.size,
+            opacity: imgItem.opacity,
+            zIndex: 9999 - index
           }}
           animate={{
-            x: mousePos.x - sphere.size / 2,
-            y: mousePos.y - sphere.size / 2,
-            scale: isHovered ? 0.6 : 1,
+            x: mousePos.x - imgItem.size / 2,
+            y: mousePos.y - imgItem.size / 2,
+            scale: isHovered ? 0.65 : 1,
           }}
           transition={{
             type: 'spring',
-            damping: sphere.damping,
-            stiffness: sphere.stiffness,
-            mass: sphere.mass,
+            damping: imgItem.damping,
+            stiffness: imgItem.stiffness,
+            mass: imgItem.mass,
           }}
-        />
+        >
+          <img
+            src={imgItem.src}
+            alt={`Cursor Avatar ${index + 1}`}
+            className="w-full h-full object-cover rounded-full filter brightness-105 contrast-[1.08]"
+          />
+        </motion.div>
       ))}
 
-      {/* 2. OUTER GLOWING ORBIT RING (Matches Image: Central sphere + outer ring) */}
+      {/* 2. OUTER GLOWING ORBIT RING & HOVER BADGE */}
       <motion.div
-        className="fixed top-0 left-0 rounded-full border border-[#C9A86A]/75 pointer-events-none flex items-center justify-center backdrop-blur-[2px] shadow-[0_0_25px_rgba(201,168,106,0.5)]"
+        className="fixed top-0 left-0 rounded-full border border-[#C9A86A]/80 pointer-events-none flex items-center justify-center backdrop-blur-[2px] shadow-[0_0_25px_rgba(201,168,106,0.6)]"
         animate={{
-          x: mousePos.x - (cursorText ? 36 : 18),
-          y: mousePos.y - (cursorText ? 36 : 18),
-          width: cursorText ? 72 : 36,
-          height: cursorText ? 72 : 36,
-          borderColor: isHovered ? '#C9A86A' : 'rgba(201,168,106,0.65)',
-          backgroundColor: isHovered ? 'rgba(16,42,34,0.85)' : 'rgba(201,168,106,0.03)',
+          x: mousePos.x - (cursorText ? 42 : 26),
+          y: mousePos.y - (cursorText ? 42 : 26),
+          width: cursorText ? 84 : 52,
+          height: cursorText ? 84 : 52,
+          borderColor: isHovered ? '#C9A86A' : 'rgba(201,168,106,0.7)',
+          backgroundColor: isHovered ? 'rgba(16,42,34,0.85)' : 'transparent',
           scale: isHovered ? 1.15 : 1,
         }}
         transition={{
           type: 'spring',
-          stiffness: 380,
+          stiffness: 400,
           damping: 24,
-          mass: 0.25,
+          mass: 0.2,
         }}
       >
         <AnimatePresence>
@@ -97,30 +143,13 @@ export const CustomCursor = () => {
               initial={{ opacity: 0, scale: 0.4 }}
               animate={{ opacity: 1, scale: 1 }}
               exit={{ opacity: 0, scale: 0.4 }}
-              className="text-[9px] font-bold text-[#C9A86A] uppercase tracking-widest text-center px-1 font-serif select-none drop-shadow-[0_0_8px_rgba(201,168,106,0.8)]"
+              className="text-[9px] font-bold text-[#C9A86A] uppercase tracking-widest text-center px-1 font-serif select-none drop-shadow-[0_0_8px_rgba(201,168,106,0.9)]"
             >
               {cursorText}
             </motion.span>
           )}
         </AnimatePresence>
       </motion.div>
-
-      {/* 3. HEAD GLOWING GOLD ORB IN CENTER OF RING */}
-      {!cursorText && (
-        <motion.div
-          className="fixed top-0 left-0 w-3 h-3 rounded-full bg-[#C9A86A] pointer-events-none shadow-[0_0_12px_#C9A86A]"
-          animate={{
-            x: mousePos.x - 6,
-            y: mousePos.y - 6,
-            scale: isHovered ? 1.4 : 1,
-          }}
-          transition={{
-            type: 'spring',
-            stiffness: 700,
-            damping: 32,
-          }}
-        />
-      )}
     </div>
   );
 };
