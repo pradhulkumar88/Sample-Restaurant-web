@@ -1,5 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useSpring } from 'framer-motion';
 
 export const CustomCursor = () => {
   const [mousePos, setMousePos] = useState({ x: -100, y: -100 });
@@ -7,6 +7,9 @@ export const CustomCursor = () => {
   const [isHovered, setIsHovered] = useState(false);
   const [isMoving, setIsMoving] = useState(false);
   const movementTimerRef = useRef(null);
+
+  // Position history for nodes to render SVG connecting line
+  const [nodePositions, setNodePositions] = useState([]);
 
   useEffect(() => {
     const handleMouseMove = (e) => {
@@ -17,10 +20,9 @@ export const CustomCursor = () => {
         clearTimeout(movementTimerRef.current);
       }
 
-      // Reset moving state to false after 350ms of stillness
       movementTimerRef.current = setTimeout(() => {
         setIsMoving(false);
-      }, 350);
+      }, 400);
 
       const target = e.target;
       if (target && typeof target.closest === 'function') {
@@ -50,101 +52,51 @@ export const CustomCursor = () => {
     };
   }, []);
 
-  // 6 Custom Images for Cursor: Lead is 'cursor main.jpg' when still, followed by images 1-5
-  const cursorImages = [
-    {
-      src: isMoving ? '/images/cursor main.jpg' : '/images/cursor main.jpg',
-      stillSrc: '/images/cursor main.jpg',
-      movingSrc: '/images/cursor main.jpg',
-      size: 42,
-      opacity: 1.0,
-      border: 'border-2 border-[#C9A86A] shadow-[0_0_16px_#C9A86A]',
-      stiffness: 400,
-      damping: 22,
-      mass: 0.08
-    },
-    {
-      src: '/images/cursor image 1.jpg',
-      size: 36,
-      opacity: 0.9,
-      border: 'border-2 border-[#C9A86A]/85 shadow-[0_0_12px_rgba(201,168,106,0.8)]',
-      stiffness: 300,
-      damping: 24,
-      mass: 0.18
-    },
-    {
-      src: '/images/cursor image 2.jpg',
-      size: 30,
-      opacity: 0.8,
-      border: 'border border-[#C9A86A]/75 shadow-[0_0_10px_rgba(201,168,106,0.6)]',
-      stiffness: 240,
-      damping: 27,
-      mass: 0.32
-    },
-    {
-      src: '/images/cursor image 3.avif',
-      size: 25,
-      opacity: 0.7,
-      border: 'border border-[#C9A86A]/65 shadow-[0_0_8px_rgba(201,168,106,0.5)]',
-      stiffness: 190,
-      damping: 30,
-      mass: 0.48
-    },
-    {
-      src: '/images/cursor image 4.jpg',
-      size: 21,
-      opacity: 0.58,
-      border: 'border border-[#C9A86A]/55 shadow-[0_0_6px_rgba(201,168,106,0.4)]',
-      stiffness: 140,
-      damping: 34,
-      mass: 0.65
-    },
-    {
-      src: '/images/cursor image 5.jpg',
-      size: 17,
-      opacity: 0.45,
-      border: 'border border-[#C9A86A]/45 shadow-[0_0_5px_rgba(201,168,106,0.3)]',
-      stiffness: 100,
-      damping: 38,
-      mass: 0.85
-    }
+  // 6 Equal-Sized Cursor Images (Uniform 36px size for ALL avatars matching screenshot)
+  const UNIFORM_SIZE = 36;
+
+  const cursorNodes = [
+    { id: 0, src: '/images/cursor main.jpg', alt: 'Cursor Main Avatar', mass: 0.08, stiffness: 450, damping: 22 },
+    { id: 1, src: '/images/cursor image 1.jpg', alt: 'Cursor Image 1', mass: 0.18, stiffness: 320, damping: 24 },
+    { id: 2, src: '/images/cursor image 2.jpg', alt: 'Cursor Image 2', mass: 0.32, stiffness: 240, damping: 26 },
+    { id: 3, src: '/images/cursor image 3.avif', alt: 'Cursor Image 3', mass: 0.48, stiffness: 180, damping: 28 },
+    { id: 4, src: '/images/cursor image 4.jpg', alt: 'Cursor Image 4', mass: 0.65, stiffness: 140, damping: 32 },
+    { id: 5, src: '/images/cursor image 5.jpg', alt: 'Cursor Image 5', mass: 0.85, stiffness: 100, damping: 36 },
   ];
 
   return (
     <div className="pointer-events-none fixed inset-0 z-[9999] hidden lg:block overflow-hidden">
 
-      {/* 1. TRAIN OF CURSOR IMAGES (LEAD HAS CURSOR MAIN WHEN STILL) */}
-      {cursorImages.map((imgItem, index) => {
-        // When cursor is still, hide trailing images so ONLY cursor main is shown cleanly
+      {/* 1. EQUAL-SIZED UNIFORM CURSOR NODES */}
+      {cursorNodes.map((node, index) => {
+        // When cursor is still, hide trailing nodes so ONLY cursor main is shown cleanly
         if (!isMoving && index > 0) return null;
-
-        const currentSrc = (index === 0 && !isMoving) ? '/images/cursor main.jpg' : imgItem.src;
 
         return (
           <motion.div
-            key={index}
-            className={`fixed top-0 left-0 rounded-full overflow-hidden pointer-events-none bg-[#071310] ${imgItem.border}`}
+            key={node.id}
+            className="fixed top-0 left-0 rounded-full border-2 border-[#C9A86A] overflow-hidden pointer-events-none bg-[#071310] shadow-[0_0_14px_rgba(201,168,106,0.7)] flex items-center justify-center"
             style={{
-              width: imgItem.size,
-              height: imgItem.size,
-              opacity: !isMoving && index === 0 ? 1 : imgItem.opacity,
-              zIndex: 9999 - index
+              width: UNIFORM_SIZE,
+              height: UNIFORM_SIZE,
+              zIndex: 9999 - index,
+              opacity: !isMoving && index === 0 ? 1 : 0.95 - index * 0.05
             }}
             animate={{
-              x: mousePos.x - imgItem.size / 2,
-              y: mousePos.y - imgItem.size / 2,
-              scale: isHovered ? (index === 0 ? 1.1 : 0.6) : 1,
+              x: mousePos.x - UNIFORM_SIZE / 2,
+              y: mousePos.y - UNIFORM_SIZE / 2,
+              scale: isHovered ? (index === 0 ? 1.2 : 0.85) : 1,
             }}
             transition={{
               type: 'spring',
-              damping: imgItem.damping,
-              stiffness: imgItem.stiffness,
-              mass: imgItem.mass,
+              damping: node.damping,
+              stiffness: node.stiffness,
+              mass: node.mass,
             }}
           >
             <img
-              src={currentSrc}
-              alt={index === 0 ? "Cursor Main Avatar" : `Cursor Trailing Avatar ${index}`}
+              src={node.src}
+              alt={node.alt}
               className="w-full h-full object-cover rounded-full filter brightness-105 contrast-[1.08]"
             />
           </motion.div>
