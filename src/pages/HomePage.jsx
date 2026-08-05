@@ -9,7 +9,6 @@ import { DiningExperienceSection } from '../components/home/DiningExperienceSect
 import { DeveloperFavoriteSection } from '../components/home/DeveloperFavoriteSection';
 import { GalleryGrid } from '../components/gallery/GalleryGrid';
 import { SceneLoungeBooking } from '../components/home/SceneLoungeBooking';
-import { FaqSection } from '../components/home/FaqSection';
 
 export const HomePage = ({
   setActiveTab,
@@ -20,9 +19,9 @@ export const HomePage = ({
 }) => {
   return (
     <SmoothScroll>
-      <div className="space-y-8 sm:space-y-10 pb-4">
+      <div className="space-y-8 sm:space-y-10 pb-0">
         {/* 1. HERO SECTION (UNTOUCHED - KEPT EXACTLY AS IT IS) */}
-        <section className="relative min-h-[94vh] flex items-center justify-center pt-32 pb-20 overflow-hidden px-4">
+        <section className="relative min-h-[94vh] flex items-center justify-center pt-32 pb-16 overflow-hidden px-4">
           <div className="absolute inset-0 z-0 overflow-hidden">
             <img
               src="/images/bg_enhanced.png"
@@ -139,13 +138,8 @@ export const HomePage = ({
           <GalleryGrid />
         </section>
 
-        {/* SCENE VI: GUEST VOICES & RESERVATION LOUNGE */}
+        {/* SCENE VI: GUEST VOICES, RESERVATION LOUNGE, LOCATION & FAQ */}
         <SceneLoungeBooking onReservationSuccess={onReservationSuccess} setActiveTab={setActiveTab} />
-
-        {/* FAQ SECTION */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-8">
-          <FaqSection />
-        </section>
       </div>
     </SmoothScroll>
   );
