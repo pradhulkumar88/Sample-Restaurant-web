@@ -78,7 +78,7 @@ function AppContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#071310] text-[#F8F4EC] flex flex-col justify-between selection:bg-[#C9A86A] selection:text-black relative overflow-x-hidden">
+    <div className="min-h-screen bg-[#071310] text-[#F8F4EC] flex flex-col justify-start selection:bg-[#C9A86A] selection:text-black relative overflow-x-hidden">
       {/* Interactive Luxury Gold Cursor Ring */}
       <CustomCursor />
 

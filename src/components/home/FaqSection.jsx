@@ -11,7 +11,7 @@ export const FaqSection = () => {
   };
 
   return (
-    <div className="max-w-4xl mx-auto space-y-10 py-6">
+    <div className="max-w-4xl mx-auto space-y-8 pt-4 pb-2">
       {/* Pretty Centered Chapter Header */}
       <div className="text-center space-y-3 max-w-2xl mx-auto">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#102A22] border border-[#C9A86A]/40 text-[#C9A86A] text-xs font-medium uppercase tracking-[0.25em]">
